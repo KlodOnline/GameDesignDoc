@@ -21,10 +21,6 @@ Chaque déité est jugée sur deux objectifs, plus une métrique de départage :
 |**Erya**|Prestige de l'empire|Réseau de routes (somme de `getRoad()` sur toutes les cases)|Prestige|
 |**Toran**|Or (somme des bourses en cuivre brut)|Territoire visible (union des disques de vision des acteurs possédés)|Or|
 
-Précisions sur le territoire visible : il utilise la FOV effective courante (unités + villes possédées, bonus du terrain, règle de l'espion infiltré), inclut la case centrale, enroule les colonnes cylindriquement, coupe les lignes hors carte et déduplique les cases. Les partenaires `VISION` sont exclus de cette métrique.
-
-**Porte d'entrée** : est champion qui a une réputation `>= DEITY_MAX_REPUTATION` pour la déité, et qui est un joueur rankable (ni NPC, ni admin). L'allégeance active n'est pas requise, et un joueur peut être champion de plusieurs déités simultanément.
-
 ## 3. Classement de compétition par déité
 
 Pour chaque déité, indépendamment :
