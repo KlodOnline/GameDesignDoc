@@ -29,8 +29,6 @@ _____
 - **Comme les troyens** - capturer une ville et la faire disparaître
 - **Montures Massives** : Avoir 5 éléphants de guerre
  
-
-
 ____
 **A 3000 reput'** : L'allégeance est consommée et on accède aux quêtes de **Champions**
 ____
@@ -38,8 +36,11 @@ ____
 ## Quêtes de champions
 _Ces quêtes donnent un titre tant qu'ils sont remplis, vérifiés toutes les week_
 
+Sur :
 - **Le plus d'unité de combat !**
 - **Le territoire le plus étendu !**
+
+Pas sur :
 - **Le plus de Guerre en simultané !**
 - **Le plus d'unité de combat ayant besoin d'arme en Acier !**
 
