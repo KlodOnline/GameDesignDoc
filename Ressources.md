@@ -45,6 +45,9 @@ Placement :
 Exploitation :
 - une source exploitée perd 1 point de volume par tour.
 - elle disparaît une fois arrivée à 0.
+- une source vierge (jamais exploitée) ne s'use pas.
+- une source déjà entamée s'use de 1 point par tour même si aucun récolteur n'y est assigné.
+- cela empêche l'exploit du « leave only 1 unit » qui consisterait à laisser 1 unité de ressource derrière soi pour bloquer le respawn (le générateur compte les sources existantes).
 
 > Ce système repose sur un nombre cible absolu de sources.  
 > La logique de génération devra évoluer pour un pourcentage du nombre de cases.
