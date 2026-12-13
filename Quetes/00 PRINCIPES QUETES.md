@@ -7,7 +7,8 @@ ____
  - J'ai perdu un truc (sur le territoire d'un joueur de même puissance théorique)
  - Recueillez le livre divin + le ramener à la capitale ??
  - Observez le signe de ... 
- - Aidez un joueur débutant en lui apportant 
+ - Aidez un joueur débutant en lui apportant quelque chose ou en le laissant passer ?
+ - 
 
 
 
