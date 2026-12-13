@@ -2,6 +2,15 @@ Toran
 ____
 Il veut **voir le monde, découvrir, commercer, prendre des risques, malin** + **population bien nourrie/gérée**.
 ____
+# Nouvelles Quêtes
+
+
+
+
+
+
+_______
+# Archives
 ## 10 Quêtes les plus faciles (Faciles)
 
 #### Validées ! A implémenter en jeu.

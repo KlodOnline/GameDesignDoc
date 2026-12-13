@@ -1,4 +1,19 @@
 
+____
+# Nouvelles Quêtes
+
+#### Idées en vrac
+
+ - J'ai perdu un truc (sur le territoire d'un joueur de même puissance théorique)
+ - Recueillez le livre divin + le ramener à la capitale ??
+ - Observez le signe de ... 
+
+
+
+
+
+_______
+# Archives
 ### Principes
  - **Aerin** doit proposer des quetes deverrouillées mais random dans la divinité de tutelle
  - si la quete est échouées elle est remise au deck, sinon elle est validée

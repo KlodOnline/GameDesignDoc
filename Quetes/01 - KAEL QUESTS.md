@@ -2,6 +2,14 @@ Kael
 _____
 Le dieu veut **la guerre, le courage, la domination, la résistance, loyauté**.
 _____
+# Nouvelles Quêtes
+
+
+
+
+
+______
+# Archives
 ## 10 Quêtes les plus faciles (Faciles)
 #### Validées ! A implémenter en jeu.
 ##### ✅ Pack 1
