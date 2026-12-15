@@ -82,6 +82,9 @@ ____
 - **78** Ayez une ville de niveau 10 bordée d'au moins trois terrains difficiles.
 
 
+#### Idées IA
+
+
 _______
 # Archives
 ### Principes
