@@ -2,7 +2,7 @@
 ____
 # Nouvelles Quêtes
 
-> **Statut : DESIGN FUTUR, NON IMPLÉMENTÉ.** Ce fichier est un réservoir de brainstorm : aucune de ces quêtes n'existe dans `common/param/rules/quests.xml` (le seul système en jeu contient 22 quêtes : chaîne welcome = 11, best_army = 6, fallen_celestial = 5). Les checkers cités (`QuestManager::CHECKERS`, `combat_victories`, `has_crafters`, etc.) existent en partie dans le code mais aucun de ces déclencheurs ne leur est associé.
+> **Statut : DESIGN FUTUR, NON IMPLÉMENTÉ.** Ce fichier est un réservoir de brainstorm : aucune de ces quêtes n'est en jeu (le système actuel contient 22 quêtes : chaîne de bienvenue = 11, meilleure armée = 6, chute des célestes = 5). Certaines conditions citées (victoires de combat, artisans au travail, etc.) existent en partie en jeu, mais aucun de ces déclencheurs ne leur est associé.
 
 #### Idées en vrac
 
@@ -367,7 +367,7 @@ NOTES DE DESIGN
     
 - Cohérence divine : Kael exclut Richesse/Développement pur ; Erya récompense la croissance sans expansion ; Toran interdit la Puissance (exigence d'un classement army bas).
     
-- Checkers : ~8 nouvelles conditions à ajouter (victoires PvP filtrées par rating, prestige supérieur au voisin, droits avec N joueurs, paix maintenue X TICs, case conquise sur joueur, etc.) ; les autres s'appuient sur QuestManager::CHECKERS.
+- Checkers : ~8 nouvelles conditions à ajouter (victoires PvP filtrées par rating, prestige supérieur au voisin, droits avec N joueurs, paix maintenue X TICs, case conquise sur joueur, etc.) ; les autres s'appuient sur les conditions du système de quêtes existant.
 
 _______
 # Archives

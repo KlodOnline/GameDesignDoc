@@ -38,16 +38,16 @@ Large. Il faut faire connaitre le jeu un maximum, pour permettre des tests de ch
 ### Prioritaire
 
 #### Missions
-- [x] Ajouter le choix de la divinité (request `SET_DEITY`, porte par la quête 22)
-- [ ] Générer des missions divines aléatoires par type de gameplay (PARTIEL : catalogue fixe `quests.xml` + générateurs de paramètres `GENERATORS` à l'activation, pas de génération ouverte)
-- [x] Suivre la progression des missions divines (`get_quests.php`, `checkAllPlayers`)
-- [x] Ajouter les récompenses uniques des missions divines (`quest_rewards.php`, `unit_type`, Time Catalyst)
+- [x] Ajouter le choix de la divinité
+- [ ] Générer des missions divines aléatoires par type de gameplay (PARTIEL : catalogue de quêtes fixes + génération de leurs paramètres à l'activation, pas de génération ouverte de nouvelles quêtes)
+- [x] Suivre la progression des missions divines
+- [x] Ajouter les récompenses uniques des missions divines (recrutement d'unités, objet divin Time Catalyst)
 
 ### A Faire
 
 #### Diplomatie
 - [ ] Implémenter les alliances multi-joueurs (clans) (non implémenté : diplomatie bilatérale par paire uniquement, pas d'entité de clan)
-- [x] Implémenter l'échange de carte entre joueurs (droits MAP_SHARE / VISION, `diplomacy_core.php`)
+- [x] Implémenter l'échange de carte entre joueurs (droits de partage de carte et de vision)
 
 #### Progression et gestion des unités
 - [ ] Ajouter les unités à la population d'une ville
@@ -73,19 +73,19 @@ Large. Il faut faire connaitre le jeu un maximum, pour permettre des tests de ch
 - [ ] Donner accès aux logs du jeu depuis l'interface de modération
 
 #### Classement
-- [x] Ajouter les points d'honneur (`devotion_points`, paliers par déité)
-- [x] Ajouter la dégradation de l'honneur avec le temps (`WEAR_PERCENT = 1` par fenêtre)
-- [x] Ajouter le classement des joueurs (`ranking_snapshots`, `GET_RANKING`)
+- [x] Ajouter les points d'honneur (points de dévotion, paliers par déité)
+- [x] Ajouter la dégradation de l'honneur avec le temps (usure de 1 % par fenêtre d'évaluation)
+- [x] Ajouter le classement des joueurs
 - [ ] Ajouter le classement des villes
 - [ ] Ajouter le classement des clans
-- [ ] Afficher les statistiques d'un joueur depuis son profil (PARTIEL : `get_player_profile.php` renvoie badges/diplomatie, pas les stats de jeu)
+- [ ] Afficher les statistiques d'un joueur depuis son profil (PARTIEL : le profil renvoie badges et diplomatie, pas les stats de jeu)
 
 #### Monde vivant
-- [x] Ajuster la repousse naturelle des forêts et jungles (`worldEvolution`, propagation voisine)
-- [x] Ajuster l'évolution naturelle des plaines vers la savane (`possibleNaturalTransitions`, `NATURAL_DRIFT_PROBA`)
+- [x] Ajuster la repousse naturelle des forêts et jungles (propagation à la végétation voisine)
+- [x] Ajuster l'évolution naturelle des plaines vers la savane (dérive naturelle d'un TIC à l'autre)
 - [x] Ajuster l'évolution naturelle de la savane vers le désert (idem)
 - [ ] Ajouter les catastrophes naturelles
-- [x] Ajouter la génération spontanée de pistes (`packRoadByPassage` : les unités créent des pistes en se déplaçant)
+- [x] Ajouter la génération spontanée de pistes (les unités créent des pistes en se déplaçant)
 
 #### Règles et interface
 - [ ] Implémenter le cycle des saisons (PARTIEL : climat statique par latitude, rangées de sprites saisonnières définies mais sans cycle temporel actif)
@@ -123,7 +123,7 @@ Ajouter des nouvelles fonctionnalités utiles ou agréables. Lorsqu'une fonction
 Un serveur **KlodWorld** nomme *DEV-Beta* qui utilise la branche **develop** et se met à jour tout les **jours à minuit**, et redémarre le monde si nécessaire. Il ne reset pas sauf cas particulier mais n'est accessible qu'au abonnés.
 ### Fonctionnalités à implémenter durant cette phase
  - [ ] Barre de progression des ordre en court "frise du temps" (PARTIEL : dates de fin affichées, barre de progression uniquement en recrutement)
- - [x] permettre le changement de nom d'unités ou de ville (avec contrôle du modo) (`set_rename.php`)
+ - [x] permettre le changement de nom d'unités ou de ville (avec contrôle du modo)
  - [ ] permettre un look différent d'unité et de ville dans des style globalement historiques (antiquité européenne, inca, asiatique, orient, etc.)
  - [ ] permettre la gestion des saisons (climat) d'une semaine
  - [ ] permettre un chaînage des ordres

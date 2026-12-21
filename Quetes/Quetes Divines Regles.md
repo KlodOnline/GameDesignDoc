@@ -79,25 +79,25 @@ Une récompense ne doit pas rendre inutile l'action que la quête vient d'appren
 
 ## Checkers disponibles (implémentés)
 
-Les checkers existent réellement dans le code (`QuestManager::CHECKERS` dans `common/includes/quests/quest_service.php`). Le moteur de quêtes peut donc exprimer tous ces objectifs sans développement supplémentaire :
+Le moteur de quêtes peut exprimer tous les objectifs ci-dessous sans développement supplémentaire :
 
-| Famille | Checkers (clé XML) |
+| Famille | Capacités disponibles |
 |---------|--------------------|
-| Ville / population | `has_city`, `has_population`, `all_cities_min_prestige`, `city_growth`, `city_chain_complete`, `city_near_difficult_terrain`, `distant_city` |
-| Bâtiments / production | `has_building`, `has_building_in_all_ranked_cities`, `has_distinct_buildings`, `starts_building`, `workers_building`, `starts_recruitment`, `has_producing_unit`, `produces_resource`, `has_resource`, `has_crafters`, `harvest_camp_proximity` |
-| Unités / armée | `has_unit`, `has_unit_family`, `has_combat_victory`, `has_combat_victory_with` |
-| Exploration / terrain | `know_ground`, `know_ground_personal`, `know_coords`, `know_row_extremes`, `know_all_columns`, `knows_sources`, `has_territory`, `has_terrain_on_territory`, `has_terrain_families_on_territory`, `exploration_distance`, `reach_target_coords`, `unit_at_capital` |
-| Commerce / diplomatie | `has_trade_agreement`, `has_trade_event`, `road_network`, `road_between_cities`, `road_touching_foreign_road`, `territory_touching_foreign`, `peaceful_borders`, `spy_in_foreign_capital`, `tower_watching_foreign`, `fortified_unit_touching_foreign`, `hostile_territory_incursion` |
-| Combat avancé | `city_captured_then_abandoned`, `ranking` |
-| Divin / récit | `deity_chosen`, `quest_done`, `quest_claimed`, `flavor_read`, `is_newbie` |
+| Ville / population | ville fondée, population, prestige minimum sur toutes les villes, croissance, chaîne de production complète, ville près d'un terrain difficile, ville éloignée |
+| Bâtiments / production | bâtiment construit, bâtiment dans toutes les villes d'un rang donné, nombre de bâtiments distincts, construction lancée, workers sur un chantier, recrutement lancé, unité en production, ressource produite, ressource possédée, artisans au travail, camp de récolte à proximité de ressources rares |
+| Unités / armée | unité d'un type possédée, unité d'une famille d'armes, victoires de combat (par niveau), victoires avec conditions (monté, général...) |
+| Exploration / terrain | cases révélées (personnelles ou sur la carte), coordonnées atteintes, extrémités de carte reconnues, sources connues, territoire possédé, terrains possédés (types ou familles), distance d'exploration, cible désignée atteinte, unité proche de la capitale |
+| Commerce / diplomatie | accords commerciaux (TRADE), événements d'échange, réseau de routes, route entre deux villes, route touchant une route étrangère, frontière touchant un territoire étranger, frontières pacifiques, espion dans la capitale étrangère, tour observant un territoire étranger, unité fortifiée au contact étranger, incursion en territoire hostile |
+| Combat avancé | ville capturée puis abandonnée, position au classement |
+| Divin / récit | divinité choisie, quête accomplie, quête réclamée, texte narratif lu, joueur débutant |
 
-Vérifications relatives au récit : les récompenses (`quest_rewards.php`, y compris `addDevotionBonusPoints`) et les `GENERATORS` (`pick_celestial_direction`, `pick_target_coords`) existent aussi. Les checkers proposés plus bas (réputation, faveur, kills cumulés) ne sont **pas** en jeu.
+Les récompenses de quêtes (y compris les points de dévotion bonus) et les générateurs de paramètres à l'activation (direction céleste, coordonnées cibles) existent aussi. Les conditions évoquées plus bas (réputation, faveur, kills cumulés) ne sont **pas** en jeu.
 
 ## Compteurs utiles
 
 Certains objectifs doivent être suivis de manière cumulative.
 
-> **Non implémenté.** Aucun de ces compteurs n'existe. Le code ne conserve pas de totaux exploitables pour les quêtes : les états sont des snapshots (`status.json`), le combat par victoires (`has_combat_victory` avec niveaux `__COMBAT_*_VICTORY__`), l'exploration via `know_ground`, pas de total `kills_total`, `crafted_total`, `resources_traded`, etc.
+> **Non implémenté.** Aucun de ces compteurs n'existe. Le jeu conserve des états à un instant donné, les victoires de combat par échelons, et les cases révélées, mais pas de totaux cumulés (`kills_total`, `crafted_total`, `resources_traded`, etc.).
 
 | Compteur (proposé) | Usage prévu |
 |----------|-------|
@@ -112,6 +112,6 @@ Certains objectifs doivent être suivis de manière cumulative.
 
 ## Questions ouvertes ou réponses
 
-1. Seule la faveur décroît avec le temps. **Attention** : en pratique c'est l'usure des points de dévotion qui décroît (1 % par fenêtre, `WEAR_PERCENT`), pas une « faveur » ; la réputation/faveur telle que décrite ici n'existe pas en jeu.
-2. Le choix de divinité de fin d'initiation est modifiable, mais à grand prix. **Implémenté et sans coût monétaire** (`set_deity.php`) : le changement est libre une fois la quête porte débloquée (Aerin a parlé), mais retirer une déité abandonne ses quêtes liées, purge ses titres et applique un malus de 30 % sur le stock de dévotion restant (`applyDevotionMalusPercent(30)`).
-3. Les sanctuaires sont le lieu de communication avec les dieux. Quand le joueur a accumulé une certaine réputation, les dieux lui demandent de figurer dans sa ville sanctuaire, ou de faire construire un autel à leur gloire. Cela active ensuite la voix des dieux via les prêtres. **Non implémenté** : aucun système de sanctuaire/autel/prêtres dans le code.
+1. Seule la faveur décroît avec le temps. **Attention** : en pratique c'est l'usure des points de dévotion qui décroît (1 % par fenêtre), pas une « faveur » ; la réputation/faveur telle que décrite ici n'existe pas en jeu.
+2. Le choix de divinité de fin d'initiation est modifiable, mais à grand prix. **Implémenté et sans coût monétaire** : le changement est libre une fois la quête porte débloquée (Aerin a parlé), mais retirer une déité abandonne ses quêtes liées, purge ses titres et applique un malus de 30 % sur le stock de dévotion restant.
+3. Les sanctuaires sont le lieu de communication avec les dieux. Quand le joueur a accumulé une certaine réputation, les dieux lui demandent de figurer dans sa ville sanctuaire, ou de faire construire un autel à leur gloire. Cela active ensuite la voix des dieux via les prêtres. **Non implémenté** : aucun système de sanctuaire/autel/prêtres en jeu.

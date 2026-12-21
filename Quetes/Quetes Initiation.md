@@ -1,7 +1,7 @@
 # Quêtes pour Débutants (Onboarding)
 
 ## État actuel
-Le système de quêtes d'introduction est **implémenté** : c'est la chaîne **welcome** du système de quêtes (11 quêtes dans `quests.xml`). Elle est disponible dès le début du jeu et guide le joueur de la fondation de sa première ville jusqu'au premier camp de récolte. Le choix de la divinité vient après, en fin de chaîne narrative (fallen_celestial).
+Le système de quêtes d'introduction est **implémenté** : c'est la chaîne de quêtes de **bienvenue**, disponible dès le début du jeu. Elle guide le joueur de la fondation de sa première ville jusqu'au premier camp de récolte. Le choix de la divinité vient après, en fin de chaîne narrative (la chute des célestes).
 
 ## Concept
 Les quêtes pour débutants servent à familiariser les nouveaux joueurs avec les mécaniques de base de Klod Online :
@@ -19,7 +19,7 @@ Les quêtes pour débutants servent à familiariser les nouveaux joueurs avec le
 Ces quêtes sont obligatoires et guident le joueur à travers les premières étapes essentielles du jeu. Chaque quête réussie récompense le joueur avec des ressources de base et prépare le terrain pour le choix de la divinité.
 
 ## Structure
-Les quêtes pour débutants suivent la chaîne **welcome** du système de quêtes (`quests.xml`, catégorie `welcome`). Ce n'est pas une ligne stricte de 26 étapes : c'est un arbre de déblocages (chaque quête s'ouvre quand la précédente est réclamée). Le parcours pédagogique complet s'appuie sur les mécaniques réelles du jeu accessibles dès le début.
+Les quêtes pour débutants suivent la chaîne de quêtes de **bienvenue**. Ce n'est pas une ligne stricte de 26 étapes : c'est un arbre de déblocages (chaque quête s'ouvre quand la précédente est réclamée). Le parcours pédagogique complet s'appuie sur les mécaniques réelles du jeu accessibles dès le début.
 
 ### Mécaniques de départ (vérifiées via le code)
 - Le joueur commence avec **1 settler (id=0, 3000 food en inventaire)** + **1 scout_cavalry** (fov=2)
@@ -28,12 +28,12 @@ Les quêtes pour débutants suivent la chaîne **welcome** du système de quête
 - Le scout_cavalry a fov=2 et move=1 ; le scout classique (id=3, recruté au rangershall) a fov=2, move=2 et peut MOVE_MORPH en tower (fov=3, def=1, statique)
 - Aucune ville au démarrage : le settler doit utiliser MOVE_FOUND_CITY
 - Fondation de la première ville : consomme le settler, transfère son inventaire (3000 food) à la ville
-- Après fondation : ville pop=1000, 2 workers auto-affectés à la nourriture via `cityGetJoblessToWork($city, 2)`
+- Après fondation : ville pop=1000, 2 workers auto-affectés à la nourriture
 - Garantie terrain : ≥3 cases food≥2, ≥1 case bois>0, ≥1 case pierre>0
-- Pour obtenir bois/pierre : réaffecter manuellement les workers de la ville (food → wood → stone via `assignWorkerToGround`)
+- Pour obtenir bois/pierre : réaffecter manuellement les workers de la ville (nourriture → bois → pierre)
 - La ville n'a aucune ressource en inventaire au démarrage (hormis food transférée du settler)
 
-### Liste des quêtes de la chaîne welcome (implémentée, quests.xml)
+### Liste des quêtes de la chaîne de bienvenue (implémentée)
 
 #### Fondation et exploration
 
@@ -93,7 +93,7 @@ Les quêtes pour débutants suivent la chaîne **welcome** du système de quête
   - Objectif : avoir **1 militia** (`has_unit`)
   - Récompense : +100 bois dur
 
-Toutes ces quêtes sont vérifiées automatiquement chaque TIC via `QuestManager::checkAllPlayers`, sans action joueur au-delà de cliquer "Réclamer".
+Toutes ces quêtes sont vérifiées automatiquement à chaque TIC, sans action du joueur au-delà de cliquer "Réclamer".
 
 #### Après la chaîne welcome : divinités
 La chaîne narrative **fallen_celestial** prend le relais (débloquée 2 tours après `first_reaper_camp`) et introduit le récit Aerin : `celestial_arrival` (récompensée par l'unité aerin) puis `talk_to_aerin` (qui vérifie `deity_chosen`) :
@@ -102,7 +102,7 @@ La chaîne narrative **fallen_celestial** prend le relais (débloquée 2 tours a
 - Pour Erya (artisanat) : quêtes orientées vers l'amélioration du craft et la production de ressources
 - Pour Toran (exploration/économie) : quêtes orientées vers l'exploration avancée et l'établissement de premiers contacts
 
-Le choix de la divinité (`deity_chosen`) est la dernière étape de cette chaîne narrative : il déclenche la dévotion (évaluation périodique par `devotion_manager.php`, classement par déité et classement général de dévotion). Les quêtes cycliques et les quêtes divines générées dynamiquement par gameplay ne sont pas encore implémentées (voir Roadmaps).
+Le choix de la divinité (`deity_chosen`) est la dernière étape de cette chaîne narrative : il déclenche la dévotion (évaluation périodique, classement par déité et classement général de dévotion). Les quêtes cycliques et les quêtes divines générées dynamiquement par gameplay ne sont pas encore implémentées (voir Roadmaps).
 
 ## Intégration avec le système de dévotion
 - Le choix de la divinité (`deity_chosen`) se fait dans la chaîne narrative fallen_celestial (quête `talk_to_aerin`)

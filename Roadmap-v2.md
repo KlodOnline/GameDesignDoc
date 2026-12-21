@@ -30,9 +30,9 @@
 - [x] Système de reshape du terrain
 - [x] Système de perte de territoire
 - [x] Irrigation interdite sur cases de ville
-- [x] Terrain qui évolue avec le temps (`possibleNaturalTransitions`, NATURAL_DRIFT)
+- [x] Terrain qui évolue avec le temps (dérive naturelle d'un TIC à l'autre)
 - [ ] Saisons (climat) (PARTIEL : climat statique par latitude, sprites saisonnières sans cycle temporel)
-- [x] Génération spontanée de pistes (`packRoadByPassage`)
+- [x] Génération spontanée de pistes (les unités créent des pistes en se déplaçant)
 - [ ] Monde échelle 1:1 (v2.0)
 
 ## v0.3 — VILLES
@@ -79,7 +79,7 @@
 - [ ] Révision complète du GUI (unifié/cohérent)
 - [ ] Barre de progression / frise du temps (1.0++) (PARTIEL : dates de fin affichées, barre de progression uniquement en recrutement)
 - [ ] Chaînage d'ordres (1.0++)
-- [ ] Renommer unités/villes (1.0++) (implémenté via `set_rename.php` avec contrôle modération)
+- [ ] Renommer unités/villes (1.0++) (implémenté avec contrôle modération)
 
 ## v0.7 — COMBAT
 
@@ -126,7 +126,7 @@
 - [x] Échange de stuff entre unités et villes amies
 - [x] Message box (gamemails)
 - [x] Filtres de gamemails
-- [x] Marchand PNJ (monnaie de régulation) (`magic_trader.php`, slots BUY/SELL)
+- [x] Marchand PNJ (monnaie de régulation)
 - [x] Commerce entre joueurs (`execute_player_trade.php`, droit TRADE)
 - [ ] Échange verrouillable (non implémenté : l'ordre TRADE est différé, aucun verrouillage)
 
@@ -205,7 +205,7 @@
 ## v1.x — AMÉLIORATIONS (ex-1.0++)
 
 - [ ] Barre de progression des ordres en cours (PARTIEL : dates de fin affichées, barre de progression uniquement en recrutement)
-- [x] Renommer unités et villes (avec contrôle modo) (`set_rename.php`)
+- [x] Renommer unités et villes (avec contrôle modo)
 - [ ] Skins civilisation (look différent)
 - [ ] Gestion des saisons (climat hebdomadaire) (PARTIEL : climat statique par latitude)
 - [ ] Chaînage des ordres

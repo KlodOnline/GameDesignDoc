@@ -81,7 +81,7 @@ Elles doivent rester branchées sur les systèmes existants du jeu: production, 
 
 Les quêtes cycliques donnent des objectifs récurrents à l'échelle du monde: mensuels, trimestriels, compétitifs ou événementiels.
 
-> **Non implémenté.** Le document dédié [Quêtes Cycliques](Quetes%20Cycliques.md) n'existe pas encore dans ce dossier : la catégorie `cyclic` n'est pas en jeu (seules `welcome`, `best_army` et `fallen_celestial` existent, demeurées dans `common/param/rules/quests.xml`).
+> **Non implémenté.** Le document dédié [Quêtes Cycliques](Quetes%20Cycliques.md) n'existe pas encore dans ce dossier : la catégorie des quêtes cycliques n'est pas en jeu (seules les chaînes bienvenue, meilleure armée et chute des célestes existent).
 
 ## Intention de design
 

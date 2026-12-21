@@ -18,9 +18,9 @@
 
 
 
-#### Systeme implemente (verifie contre common/includes/devotion_manager.php)
+#### Systeme implemente
 
-> Statut : sections 1 a 6 = systeme reellement en jeu (classe `DevotionManager`, evaluation via `devotion_manager.php`). Les sections "Deepseek", "Gemini" et "Jauge de Ferveur" plus bas sont des alternatives de conception non retenues.
+> Statut : sections 1 a 6 = systeme reellement en jeu (verifiable en pratique : paliers quotidiens, points HTML, onglet Dévotion). Les sections "Deepseek", "Gemini" et "Jauge de Ferveur" plus bas sont des alternatives de conception non retenues.
 
 ## 1. Deux classements, deux finalités
 
@@ -37,9 +37,9 @@ Chaque déité est jugée sur deux objectifs, plus une métrique de départage :
 
 |Déité|Objectif A|Objectif B|Départage|
 |---|---|---|---|
-|**Kael**|Unités de combat (`Unit::isMilitary()`, + bonus fortifications actives : fortification1/2 = +1, fortification3 = +2)|Territoire (cases possédées + cases de ZoC uniques des unités, `metricTerritory`)|Territoire|
-|**Erya**|Prestige de l'empire (index géométrique total × moyenne, `metricPrestige`)|Développement = routes + irrigation + population (`metricDevelopment`)|Prestige|
-|**Toran**|Richesse = bourses + inventaires valorisés au prix de vente NPC (`metricWealth`)|Territoire visible (union des disques de vision des acteurs possédés)|Richesse|
+|**Kael**|Unités de combat (avec bonus des fortifications actives : +1 par fortification niveau 1 ou 2, +2 pour la niveau 3)|Territoire (cases possédées + zones de contrôle uniques des unités)|Territoire|
+|**Erya**|Prestige de l'empire (index géométrique total × moyenne)|Développement = routes + irrigation + population|Prestige|
+|**Toran**|Richesse = bourses + inventaires valorisés au prix de vente|Territoire visible (union des disques de vision des acteurs possédés)|Richesse|
 
 ## 3. Classement de compétition par déité
 
@@ -91,24 +91,24 @@ Conséquence assumée de l'ex aequo : un groupe à égalité qui franchit un seu
 
 ## 5. Le classement général (ce que voit le joueur)
 
-- Valeur affichée = `devotion_points`, cumulés et jamais remis à zéro en jeu.
+- Valeur affichée = points de dévotion, cumulés et jamais remis à zéro en jeu.
 - Le calculateur standard lit uniquement ce champ ; il ignore le bundle grounds/cities/units préchargé.
 - **Tous** les joueurs rankables apparaissent, y compris ceux à 0 point (affiché `0.0`).
-- Les égalités sont départagées par la clé du joueur (`meta_id`) dans le classement général, ce qui inverse la règle du classement par déité.
-- Pipeline classique : une ligne de snapshot par tour dans `ranking_snapshots`, dernière valeur via `GET_RANKING`, historique via `GET_RANKING_HISTORY`.
+- Les égalités sont départagées par la clé du joueur dans le classement général, ce qui inverse la règle du classement par déité.
+- Pipeline classique : une ligne de snapshot par tour, dernière valeur via la requête de classement, historique via la requête d'historique.
 - Table inchangée : Rang, Joueur, Points. Aucune colonne ni suffixe de déité.
 - Visible dans l'**onglet Dévotion du panneau Classement** ; les titres et séries sont visibles dans l'**onglet Divinités du panneau Quêtes**.
 
 ## 6. Cadence, idempotence, permanence
 
 - Évaluation **une fois par date UTC**, en fin de tour.
-- Deux garde-fous : marqueur global `status.json.last_devotion_date` et date par joueur `devotion_last_evaluation_date`. Un joueur déjà évalué aujourd'hui est ignoré entièrement, même si la board a changé.
+- Deux garde-fous : un marqueur global et une date par joueur. Un joueur déjà évalué aujourd'hui est ignoré entièrement, même si la carte a changé.
 - Les jours manqués ne sont pas rattrapés.
-- **Usure par fenêtre** : une fois par fenêtre d'évaluation, le stock positif de chaque joueur rankable perd `floor(1 %)` (`WEAR_PERCENT = 1`). Sous 100 points, `floor(1 %) = 0` : les petits stocks sont épargnés. La perte de titre ou un delta négatif ne retirent rien d'autre. Toute l'usure est journalisée (`Devotion wear: N players, X points worn`).
-- **Malus d'abandon de déité** : retirer une déité (request `set_deity.php`) purge ses titres, abandonne ses quêtes et applique un malus de 30 % sur le stock de dévotion restant (`applyDevotionMalusPercent(30)`).
-- Seul un script admin `reset_devotion.php` est prévu pour effacer l'état (cité dans `docs/plans/PLAN-JSONDATA-OPTIMIZE.md` et `PLAN-FINAL-PVP-QUESTS.md`) : il n'existe pas encore dans le code.
+- **Usure par fenêtre** : une fois par fenêtre d'évaluation, le stock positif de chaque joueur rankable perd 1 % (arrondi à l'entier inférieur). Sous 100 points, 1 % arrondi = 0 : les petits stocks sont épargnés. La perte de titre ou un delta négatif ne retirent rien d'autre. L'usure est journalisée dans les logs de jeu.
+- **Malus d'abandon de déité** : retirer une déité (action joueur "quitter une divinité") purge ses titres, abandonne ses quêtes et applique un malus de 30 % sur le stock de dévotion restant.
+- Un outil d'administration est prévu pour effacer l'état de la dévotion (planifié, non encore disponible en jeu).
 - La série de jours est un affichage, pas un bonus de points. Aucun token faveur, aucune notification, aucun cycle.
-- En complément du titre quotidien, la file de récompenses de quêtes peut ajouter des points bonus au stock (`addDevotionBonusPoints`).
+- En complément du titre quotidien, les récompenses de quêtes peuvent ajouter des points bonus au stock.
 
 **En une ligne** : métriques de board → rangs par déité → combiné + départage → positions partagées → paliers cumulatifs → 1 point par palier et par jour → total cumulé affiché dans le classement Dévotion.
 
