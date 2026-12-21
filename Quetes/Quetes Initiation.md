@@ -1,12 +1,12 @@
 # Quêtes pour Débutants (Onboarding)
 
 ## État actuel
-Ce système de quêtes d'introduction **n'est pas encore implémenté**. Il est conçu pour être disponible dès le début du jeu, avant même le choix de la divinité.
+Le système de quêtes d'introduction est **implémenté** : c'est la chaîne **welcome** du système de quêtes (11 quêtes dans `quests.xml`). Elle est disponible dès le début du jeu et guide le joueur de la fondation de sa première ville jusqu'au premier camp de récolte. Le choix de la divinité vient après, en fin de chaîne narrative (fallen_celestial).
 
 ## Concept
 Les quêtes pour débutants servent à familiariser les nouveaux joueurs avec les mécaniques de base de Klod Online :
 - Déplacement et utilisation des unités de départ (settler + scout)
-- Fondation de la première ville via FOUND_CITY
+- Fondation de la première ville via MOVE_FOUND_CITY
 - Gestion de la ville (population, workers, production de ressources)
 - Construction de bâtiments et arbre de points (requisitePoints)
 - Craft dans les ateliers (primitiveworkshop)
@@ -19,143 +19,95 @@ Les quêtes pour débutants servent à familiariser les nouveaux joueurs avec le
 Ces quêtes sont obligatoires et guident le joueur à travers les premières étapes essentielles du jeu. Chaque quête réussie récompense le joueur avec des ressources de base et prépare le terrain pour le choix de la divinité.
 
 ## Structure
-Les quêtes pour débutants suivent une chaîne linéaire appelée "initiation" (init). Chaque quête débloque la suivante, formant un parcours pédagogique complet basé sur les mécaniques réelles du jeu accessibles dès le début.
+Les quêtes pour débutants suivent la chaîne **welcome** du système de quêtes (`quests.xml`, catégorie `welcome`). Ce n'est pas une ligne stricte de 26 étapes : c'est un arbre de déblocages (chaque quête s'ouvre quand la précédente est réclamée). Le parcours pédagogique complet s'appuie sur les mécaniques réelles du jeu accessibles dès le début.
 
 ### Mécaniques de départ (vérifiées via le code)
-- Le joueur commence avec **1 settler (id=0, 3000 food en inventaire)** + **1 scout (id=3)**
-- Ordres settler : MOVE, EXCHANGE, FOUND_CITY, EMBARK, DISBAND : **ne peut PAS collecter de ressources**
-- Ordres scout : MOVE, EXCHANGE, MOVE_MORPH, EMBARK, DISBAND : **ne peut PAS collecter de ressources**
-- Le scout a fov=2 et peut MOVE_MORPH en tower (fov=3, def=1, statique)
-- Aucune ville au démarrage : le settler doit utiliser FOUND_CITY
-- FOUND_CITY instantané pour la première ville : consomme le settler, transfère son inventaire (3000 food) à la ville
-- Après FOUND_CITY : ville pop=1000, 2 workers auto-affectés à la nourriture via `cityGetJoblessToWork($city, 2)`
+- Le joueur commence avec **1 settler (id=0, 3000 food en inventaire)** + **1 scout_cavalry** (fov=2)
+- Ordres settler : MOVE, EXCHANGE, **MOVE_FOUND_CITY**, EMBARK, DISBAND : **ne peut PAS collecter de ressources**
+- Ordres scout_cavalry : MOVE, EXCHANGE, EMBARK, DISBAND : **ne peut PAS collecter de ressources** (pas de MOVE_MORPH)
+- Le scout_cavalry a fov=2 et move=1 ; le scout classique (id=3, recruté au rangershall) a fov=2, move=2 et peut MOVE_MORPH en tower (fov=3, def=1, statique)
+- Aucune ville au démarrage : le settler doit utiliser MOVE_FOUND_CITY
+- Fondation de la première ville : consomme le settler, transfère son inventaire (3000 food) à la ville
+- Après fondation : ville pop=1000, 2 workers auto-affectés à la nourriture via `cityGetJoblessToWork($city, 2)`
 - Garantie terrain : ≥3 cases food≥2, ≥1 case bois>0, ≥1 case pierre>0
 - Pour obtenir bois/pierre : réaffecter manuellement les workers de la ville (food → wood → stone via `assignWorkerToGround`)
 - La ville n'a aucune ressource en inventaire au démarrage (hormis food transférée du settler)
 
-### Liste des quêtes d'initiation (WIP)
+### Liste des quêtes de la chaîne welcome (implémentée, quests.xml)
 
-#### Chaîne d'initiation générale
+#### Fondation et exploration
 
-- **init_01_starting_units** : Vos unités de départ
-  - Vous commencez avec 1 settler (3000 food en inventaire) et 1 scout
-  - Objectif : Sélectionner votre settler et observer ses ordres disponibles
-  - Récompense : Aucun (état initial du jeu)
+- **first_city** (id 0) : Fondation de la première ville
+  - Objectif : avoir **1 ville** (`has_city`)
+  - Récompense : +200 bois, +200 pierre, +500 troupes
+  - Débloque : `resource_production`, `explore_around_1`
 
-- **init_02_scout_surroundings** : Première exploration (! long !)
-  - Utiliser votre scout pour révéler quelques cases inconnues autour de votre position de départ
-  - Le scout a fov=2, permettant de voir 2 cases de distance
-  - Objectif : Faire x2 a la zone révélée (19 -> 38)
-  - Récompense : +1 unité éclaireur ?
-  	(permettre aux colon de s'additionner à la ville pour booster la croissance)
-  - Timing : ~1 H
+- **resource_production** (id 14) : Produire du bois et de la pierre
+  - Objectif : produire **bois** et **pierre** simultanément (`produces_resource`)
+  - Récompense : +500 troupes, +200 bois, +200 pierre
+  - Débloque : `primitive_workshop`
 
-##### CHAIN QUESTS : CITY BASICS
+- **explore_around_1** (id 4) : Première exploration (! long !)
+  - Objectif : révéler **42 cases** (`know_ground`), débloquée 2 tours après `first_city`
+  - Récompense : +3000 nourriture, +500 troupes
 
-- **init_03_found_city** : Fondation de la première ville
-  - Déplacer votre settler vers une case appropriée et utiliser l'ordre FOUND_CITY
-  - La première ville est instantanée ; le settler est consommé et ses 3000 food passent à la ville
-  - Récompense : 100 pierres et 100 bois
-  ==> ATTENTION LA COLLINE DOIT PAS ETRE COLL2ES A LA VILLE !!! A revoir !!!!m
+#### Atelier et craft
 
+- **primitive_workshop** (id 1) : Construire l'atelier primitif
+  - Objectif : des workers construisent un **primitiveworkshop** (`workers_building`)
+  - Récompense : +500 troupes, 3 **time catalysts** (objets divins)
+  - Débloque : `use_time_catalyst`
 
-- **init_05_reassign_to_wood** : Réaffecter un worker au bois
-  - Placer 1 worker sur une case bois dans le rayon de la ville
-  - La production de nourriture baisse, mais vous obtenez du bois
-  - Récompense : 100 bois supplémentaires (total: 100 bois pour l'atelier)
+- **use_time_catalyst** (id 15) : Utiliser un time catalyst
+  - Objectif : avoir un **primitiveworkshop** (`has_building`)
+  - Récompense : +500 troupes, +200 pierre, +200 bois
+  - Débloque : `craft_tools_weapons`
 
-- **init_06_reassign_to_stone** : Réaffecter un worker à la pierre
-  - Placer 1 worker sur une case pierre dans le rayon de la ville
-  - Vous avez maintenant ~1 food, ~1 wood, ~1 stone par tour
-  - Récompense : 100 pierre supplémentaires (total: 200 pierre pour l'atelier)
+- **craft_tools_weapons** (id 16) : Forger outils et armes primitifs
+  - Objectif : produire **primitive_tools** et **primitive_weapons** (`produces_resource`)
+  - Récompense : +500 armes primitives, +500 outils primitifs, +500 troupes
+  - Débloque : `build_harvest_hut`, `build_guard_post`
 
-- **init_07_build_workshop** : Lancer la construction du primitiveworkshop
-  - Construire un primitiveworkshop (id=42) dans votre ville (coût: 100 bois, 200 pierre, 0 point requis)
-  - Récompense : Faveur divine : "accélérateur de construction"
+#### Bâtiments militaires et civils
 
-##### CHAIN QUESTS : WARRIOR
+- **build_harvest_hut** (id 2) : Construire une cabane de récolteurs
+  - Objectif : avoir une **cabane_recolte** (`has_building`)
+  - Récompense : +200 bois, +200 pierre, +500 troupes
+  - Débloque : `first_unit_reaper`
 
-- **init_11_build_guardhouse** : Construire un poste de garde
-  - Construire un guardhouse (id=5) dans votre ville (coût: 100 bois, 200 pierre, 0 point requis)
-  - Récompense : Accès au recrutement d'unités militaires (militia, id=2)
+- **first_unit_reaper** (id 12) : Recruter votre premier récolteur
+  - Objectif : avoir **1 reaper1** (`has_unit`)
+  - Récompense : +100 ardoise
+  - Débloque : `first_reaper_camp`
 
-- **init_19_craft_weapons_for_militia** : Forger 500 armes pour la milice
-  - Produire 450 primitive_weapons supplémentaires dans votre atelier (vous en avez déjà 50)
-  - Coût : 450 bois, 450 pierre
-  - Récompense : 100 primitive_weapons (total cumulé : assez pour recruter militia)
+- **first_reaper_camp** (id 17) : Déployer votre camp de récolte
+  - Objectif : avoir **1 camp_reaper1** en production (`has_producing_unit`)
+  - Récompense : +500 troupes
 
-- **init_21_recruit_militia** : Recruter votre première milice
-  - Créer votre première unité de militia (id=2) dans votre ville
-  - Coût : 500 primitive_weapons, 4 tours, guardhouse requis
-  - Récompense : 1 unité de militia + 100 nourriture
+- **build_guard_post** (id 3) : Construire un poste de garde
+  - Objectif : avoir un **guardhouse** (`has_building`)
+  - Récompense : +200 bois, +200 pierre, +500 troupes
+  - Débloque : `first_unit_militia`
 
-- **init_18_build_rangershall** : Construire un hall de rangers
-  - Construire un rangershall (id=6) dans votre ville (coût: 100 bois, 200 pierre, 0 point requis)
-  - Récompense : Accès au recrutement de scouts supplémentaires (scout, id=3)
+- **first_unit_militia** (id 13) : Recruter votre première milice
+  - Objectif : avoir **1 militia** (`has_unit`)
+  - Récompense : +100 bois dur
 
-- **init_22_recruit_scout** : Recruter un deuxième scout
-  - Créer un scout supplémentaire (id=3) dans votre ville
-  - Coût : 500 primitive_weapons, 4 tours, rangershall requis
-  - Récompense : 1 unité de scout
+Toutes ces quêtes sont vérifiées automatiquement chaque TIC via `QuestManager::checkAllPlayers`, sans action joueur au-delà de cliquer "Réclamer".
 
-##### CHAIN QUESTS : GATHER 
+#### Après la chaîne welcome : divinités
+La chaîne narrative **fallen_celestial** prend le relais (débloquée 2 tours après `first_reaper_camp`) et introduit le récit Aerin : `celestial_arrival` (récompensée par l'unité aerin) puis `talk_to_aerin` (qui vérifie `deity_chosen`) :
 
-- **init_13_build_harvesters_hut** : Construire une cabane de récolteurs
-  - Construire une cabane_recolte (id=55) dans votre ville (coût: 400 bois, 200 pierre, 1 point requis)
-  - Récompense : Accès au recrutement d'unités de récolte (reaper1, id=45)
-
-- **init_14_craft_tools_for_reaper** : Forger 500 outils pour le récolteur
-  - Produire 450 primitive_tools supplémentaires dans votre atelier (vous en avez déjà 50)
-  - Coût : 450 bois, 450 pierre
-  - Récompense : 100 primitive_tools (total cumulé : assez pour recruter reaper1)
-
-- **init_15_recruit_harvester** : Recruter votre premier récolteur
-  - Créer votre première unité de reaper1 (id=45) dans votre ville
-  - Coût : 500 primitive_tools, 4 tours de recrutement, cabane_recolte requis
-  - Récompense : 1 unité de reaper1 + 50 bois (pour ses déplacements)
-
-- **init_16_deploy_camp** : Déployer votre camp de récolte
-  - Déplacer votre reaper1 vers une case bois ou pierre et utiliser MOVE_MORPH pour le transformer en camp_reaper1
-  - Le camp s'auto-affecte à la meilleure ressource (food → wood → stone) et capture le territoire (conquest=true)
-  - Récompense : 1 camp_reaper1 (1 worker, production automatique)
-
-- **init_17_ramp_up_resources** : Développer votre production (moteur triche et met une ressource verte dans les 4 cases autour ?)
-  - Laisser votre camp_reaper1 et les workers de la ville produire des ressources rares (vertes)
-  - Objectif : 
-  - Récompense : 
-
-##### CHAIN QUESTS : EXPAND
-
-- **init_23_scout_surroundings** : Explorer en profondeur
-  - Utiliser vos scouts pour explorer 8 cases inconnues autour de votre ville
-  - Les scouts ont fov=2 et peuvent utiliser MOVE_MORPH en tower (fov=3) pour une meilleure vision
-  - Récompense : Révélation des ressources rares à proximité (minerais, chevaux, etc.)
-
-- **init_24_first_combat** : Premier combat contre les barbares
-  - Détruire une petite bande de barbares voisine avec votre militia
-  - Récompense : 150 or + 100 nourriture + 100 bois (ressources substantielles pour progresser)
-
-- **init_25_expand_harvesting** : Étendre vos capacités de récolte
-  - Recruter un deuxième reaper1 et le déployer en camp
-  - Coût : 500 primitive_tools, 4 tours
-  - Récompense : 1 unité de reaper1 (deuxième camp de récolte)
-
-- **init_26_choose_deity** : Choix de la divinité tutélaire
-  - Sélectionner votre divinité tutélaire (Kael pour la guerre, Erya pour l'artisanat, Toran pour la diplomatie/exploration)
-  - Récompense : 100 points de réputation avec la divinité choisie + 100 or
-  - Débloque : Accès au système de missions divines
-
-#### Chaîne d'initiation spécifique à chaque divinité (après init_26)
-Après avoir choisi une divinité, des quêtes d'initiation spécifiques sont disponibles :
-- Pour Kael (guerre) : quêtes orientées vers le renforcement militaire et la conquête territoriale de base
+- Pour Kael (guerre) : quêtes orientées vers le renforcement militaire et la conquête territoriale
 - Pour Erya (artisanat) : quêtes orientées vers l'amélioration du craft et la production de ressources
-- Pour Toran (diplomatie) : quêtes orientées vers l'exploration avancée et l'établissement de premiers contacts
+- Pour Toran (exploration/économie) : quêtes orientées vers l'exploration avancée et l'établissement de premiers contacts
 
-## Intégration avec le système de missions divines
-Les quêtes d'initiation servent de prérequis au système de missions divines :
-- Aucune mission divine ne peut être entreprise avant d'avoir complété init_26_choose_deity
-- La réputation initiale avec la divinité choisie est basée sur la réussite de init_26
-- Les quêtes d'initiation spécifiques à chaque divinité préparent le joueur aux types de missions qu'il rencontrera ensuite
+Le choix de la divinité (`deity_chosen`) est la dernière étape de cette chaîne narrative : il déclenche la dévotion (évaluation périodique par `devotion_manager.php`, classement par déité et classement général de dévotion). Les quêtes cycliques et les quêtes divines générées dynamiquement par gameplay ne sont pas encore implémentées (voir Roadmaps).
+
+## Intégration avec le système de dévotion
+- Le choix de la divinité (`deity_chosen`) se fait dans la chaîne narrative fallen_celestial (quête `talk_to_aerin`)
+- La dévotion évalue périodiquement (toutes les 288 tours en production) les métriques de chaque déité (Kael : unités de combat et territoire ; Erya : prestige et développement ; Toran : richesse et territoire visible)
+- Les quêtes cycliques et les récompenses de faveur divine ne sont pas encore implémentées
 
 ## Récompenses et progression
 - Chaque quête d'initiation fournit des ressources de base essentielles pour bien démarrer

@@ -81,7 +81,7 @@ Elles doivent rester branchées sur les systèmes existants du jeu: production, 
 
 Les quêtes cycliques donnent des objectifs récurrents à l'échelle du monde: mensuels, trimestriels, compétitifs ou événementiels.
 
-Voir [Quêtes Cycliques](Quetes%20Cycliques.md).
+> **Non implémenté.** Le document dédié [Quêtes Cycliques](Quetes%20Cycliques.md) n'existe pas encore dans ce dossier : la catégorie `cyclic` n'est pas en jeu (seules `welcome`, `best_army` et `fallen_celestial` existent, demeurées dans `common/param/rules/quests.xml`).
 
 ## Intention de design
 
@@ -94,6 +94,6 @@ Voir [Quêtes Cycliques](Quetes%20Cycliques.md).
 ## Documents liés
 
 - [Quêtes Initiation](Quetes%20Initiation.md): chaîne complète de début de partie.
-- [Quêtes Cycliques](Quetes%20Cycliques.md): quêtes récurrentes et événements longs.
+- Quêtes Cycliques : prévu (voir section 4) mais pas encore documenté ni implémenté.
 - [Quêtes Divines Règles](Quetes%20Divines%20Regles.md): règles communes du système divin.
 - [Missions Divines](../Missions.md): ancien cadrage des missions, à fusionner ou archiver plus tard.

@@ -38,16 +38,16 @@ Large. Il faut faire connaitre le jeu un maximum, pour permettre des tests de ch
 ### Prioritaire
 
 #### Missions
-- [ ] Ajouter le choix de la divinité
-- [ ] Générer des missions divines aléatoires par type de gameplay
-- [ ] Suivre la progression des missions divines
-- [ ] Ajouter les récompenses uniques des missions divines
+- [x] Ajouter le choix de la divinité (request `SET_DEITY`, porte par la quête 22)
+- [ ] Générer des missions divines aléatoires par type de gameplay (PARTIEL : catalogue fixe `quests.xml` + générateurs de paramètres `GENERATORS` à l'activation, pas de génération ouverte)
+- [x] Suivre la progression des missions divines (`get_quests.php`, `checkAllPlayers`)
+- [x] Ajouter les récompenses uniques des missions divines (`quest_rewards.php`, `unit_type`, Time Catalyst)
 
 ### A Faire
 
 #### Diplomatie
-- [ ] Implémenter les alliances multi-joueurs (clans)
-- [ ] Implémenter l'échange de carte entre joueurs
+- [ ] Implémenter les alliances multi-joueurs (clans) (non implémenté : diplomatie bilatérale par paire uniquement, pas d'entité de clan)
+- [x] Implémenter l'échange de carte entre joueurs (droits MAP_SHARE / VISION, `diplomacy_core.php`)
 
 #### Progression et gestion des unités
 - [ ] Ajouter les unités à la population d'une ville
@@ -61,44 +61,44 @@ Large. Il faut faire connaitre le jeu un maximum, pour permettre des tests de ch
 - [ ] Permettre de verrouiller un échange pour sceller l'accord
 
 #### Communication
-- [ ] Ajouter le chat privé de clan
-- [ ] Ajouter le chat de groupe avec canal personnalisé
+- [ ] Ajouter le chat privé de clan (non implémenté : chat global + whisp uniquement)
+- [ ] Ajouter le chat de groupe avec canal personnalisé (non implémenté : pas de notion de canal)
 - [ ] Enregistrer les logs du chat
 - [ ] Assurer la traçabilité des messages en cas de plainte
 
 #### Modération
-- [ ] Permettre à un modérateur de se connecter sans jouer
-- [ ] Permettre à un développeur de se connecter sans jouer
+- [ ] Permettre à un modérateur de se connecter sans jouer (PARTIEL : interface admin + modération IA des noms, pas de rôle modérateur distinct connectable hors jeu)
+- [ ] Permettre à un développeur de se connecter sans jouer (PARTIEL : idem)
 - [ ] Donner accès au chat depuis l'interface de modération
 - [ ] Donner accès aux logs du jeu depuis l'interface de modération
 
 #### Classement
-- [ ] Ajouter les points d'honneur
-- [ ] Ajouter la dégradation de l'honneur avec le temps
-- [ ] Ajouter le classement des joueurs
+- [x] Ajouter les points d'honneur (`devotion_points`, paliers par déité)
+- [x] Ajouter la dégradation de l'honneur avec le temps (`WEAR_PERCENT = 1` par fenêtre)
+- [x] Ajouter le classement des joueurs (`ranking_snapshots`, `GET_RANKING`)
 - [ ] Ajouter le classement des villes
 - [ ] Ajouter le classement des clans
-- [ ] Afficher les statistiques d'un joueur depuis son profil
+- [ ] Afficher les statistiques d'un joueur depuis son profil (PARTIEL : `get_player_profile.php` renvoie badges/diplomatie, pas les stats de jeu)
 
 #### Monde vivant
-- [ ] Ajuster la repousse naturelle des forêts et jungles
-- [ ] Ajuster l'évolution naturelle des plaines vers la savane
-- [ ] Ajuster l'évolution naturelle de la savane vers le désert
+- [x] Ajuster la repousse naturelle des forêts et jungles (`worldEvolution`, propagation voisine)
+- [x] Ajuster l'évolution naturelle des plaines vers la savane (`possibleNaturalTransitions`, `NATURAL_DRIFT_PROBA`)
+- [x] Ajuster l'évolution naturelle de la savane vers le désert (idem)
 - [ ] Ajouter les catastrophes naturelles
-- [ ] Ajouter la génération spontanée de pistes
+- [x] Ajouter la génération spontanée de pistes (`packRoadByPassage` : les unités créent des pistes en se déplaçant)
 
 #### Règles et interface
-- [ ] Implémenter le cycle des saisons
-- [ ] Appliquer les effets climatiques des saisons
+- [ ] Implémenter le cycle des saisons (PARTIEL : climat statique par latitude, rangées de sprites saisonnières définies mais sans cycle temporel actif)
+- [ ] Appliquer les effets climatiques des saisons (PARTIEL : idem)
 - [ ] Unifier la cohérence visuelle du GUI
 - [ ] Améliorer l'aspect visuel du GUI
 
 #### Affinages et compléments de gameplay
-- [ ] Implémenter l'ordre "greffe"
-- [ ] Faire générer des points de culture par les oisifs
-- [ ] Ajouter les seuils de déblocage liés aux points de culture
-- [ ] Générer un colon uniquement si le joueur n'a aucune ville ni colon
-- [ ] Ajouter un easter egg au milieu de l'océan
+- [ ] Implémenter l'ordre "greffe" (non implémenté : aucun ordre de groupement)
+- [ ] Faire générer des points de culture par les oisifs (non implémenté : les oisifs retournent au travail, pas de culture)
+- [ ] Ajouter les seuils de déblocage liés aux points de culture (non implémenté)
+- [ ] Générer un colon uniquement si le joueur n'a aucune ville ni colon (non implémenté : settler donné à la création du joueur)
+- [ ] Ajouter un easter egg au milieu de l'océan (non implémenté : pas d'easter egg en jeu)
 
 ## Version 1.0
 ### Objectif
@@ -122,14 +122,14 @@ Ajouter des nouvelles fonctionnalités utiles ou agréables. Lorsqu'une fonction
 ### Déploiement
 Un serveur **KlodWorld** nomme *DEV-Beta* qui utilise la branche **develop** et se met à jour tout les **jours à minuit**, et redémarre le monde si nécessaire. Il ne reset pas sauf cas particulier mais n'est accessible qu'au abonnés.
 ### Fonctionnalités à implémenter durant cette phase
- - Barre de progression des ordre en court "frise du temps"
- - permettre le changement de nom d'unités ou de ville (avec contrôle du modo)
- - permettre un look différent d'unité et de ville dans des style globalement historiques (antiquité européenne, inca, asiatique, orient, etc.)
- - permettre la gestion des saisons (climat) d'une semaine
- - permettre un chaînage des ordres
- - permettre le baby-sitting de compte
- - création de monde "flash" avec un TIC à 30 secondes au lieu de 5 minutes
- - Ajout de nouvelles quêtes divines
+ - [ ] Barre de progression des ordre en court "frise du temps" (PARTIEL : dates de fin affichées, barre de progression uniquement en recrutement)
+ - [x] permettre le changement de nom d'unités ou de ville (avec contrôle du modo) (`set_rename.php`)
+ - [ ] permettre un look différent d'unité et de ville dans des style globalement historiques (antiquité européenne, inca, asiatique, orient, etc.)
+ - [ ] permettre la gestion des saisons (climat) d'une semaine
+ - [ ] permettre un chaînage des ordres
+ - [ ] permettre le baby-sitting de compte
+ - [ ] création de monde "flash" avec un TIC à 30 secondes au lieu de 5 minutes
+ - [ ] Ajout de nouvelles quêtes divines
 
 ## Version 2.0
 ### Fonctionnalités à implémenter durant cette phase

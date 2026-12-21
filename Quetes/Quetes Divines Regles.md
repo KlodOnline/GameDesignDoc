@@ -8,7 +8,7 @@
 Ce fichier décrit uniquement les règles transversales du système divin. Il ne détaille pas les chaînes de quêtes elles-mêmes.
 
 - La chaîne débutant est décrite dans [Quêtes Initiation](Quetes%20Initiation.md).
-- Les quêtes récurrentes sont décrites dans [Quêtes Cycliques](Quetes%20Cycliques.md).
+- Les quêtes récurrentes (cycliques) sont prévues mais **non implémentées** : voir la section "Quêtes cycliques" du Pitch.
 - La vision globale est décrite dans [Quêtes Divines Pitch](Quetes%20Divines%20Pitch.md).
 
 ## Principes
@@ -33,7 +33,7 @@ Ce fichier décrit uniquement les règles transversales du système divin. Il ne
 |-----------|------|-----------------|
 | `initiation` | Début de partie obligatoire et progressif | [Quêtes Initiation](Quetes%20Initiation.md) |
 | `divine` | Objectifs liés aux dieux après l'initiation | Ce document, puis fichiers dédiés à créer |
-| `cyclic` | Objectifs récurrents mensuels, trimestriels ou mondiaux | [Quêtes Cycliques](Quetes%20Cycliques.md) |
+| `cyclic` | Objectifs récurrents mensuels, trimestriels ou mondiaux | **Non implémenté** (aucun document ni catégorie `cyclic` en jeu) |
 
 ## Réputation
 
@@ -77,24 +77,29 @@ Les récompenses peuvent prendre plusieurs formes:
 
 Une récompense ne doit pas rendre inutile l'action que la quête vient d'apprendre. Par exemple, une quête de recrutement ne devrait pas donner gratuitement la même unité en double sauf si c'est explicitement voulu.
 
-## Checkers nécessaires
+## Checkers disponibles (implémentés)
 
-Les checkers exacts dépendront de l'implémentation, mais les familles utiles sont:
+Les checkers existent réellement dans le code (`QuestManager::CHECKERS` dans `common/includes/quests/quest_service.php`). Le moteur de quêtes peut donc exprimer tous ces objectifs sans développement supplémentaire :
 
-| Famille | Exemples |
-|---------|----------|
-| Ville | ville fondée, bâtiment construit, worker réaffecté |
-| Production | ressource possédée, ressource produite, craft terminé |
-| Unités | unité recrutée, unité déplacée, unité transformée |
-| Exploration | cases révélées, source découverte, territoire atteint |
-| Combat | barbare tué, ville défendue, territoire conquis |
-| Divin | dieu choisi, réputation atteinte, faveur gagnée |
+| Famille | Checkers (clé XML) |
+|---------|--------------------|
+| Ville / population | `has_city`, `has_population`, `all_cities_min_prestige`, `city_growth`, `city_chain_complete`, `city_near_difficult_terrain`, `distant_city` |
+| Bâtiments / production | `has_building`, `has_building_in_all_ranked_cities`, `has_distinct_buildings`, `starts_building`, `workers_building`, `starts_recruitment`, `has_producing_unit`, `produces_resource`, `has_resource`, `has_crafters`, `harvest_camp_proximity` |
+| Unités / armée | `has_unit`, `has_unit_family`, `has_combat_victory`, `has_combat_victory_with` |
+| Exploration / terrain | `know_ground`, `know_ground_personal`, `know_coords`, `know_row_extremes`, `know_all_columns`, `knows_sources`, `has_territory`, `has_terrain_on_territory`, `has_terrain_families_on_territory`, `exploration_distance`, `reach_target_coords`, `unit_at_capital` |
+| Commerce / diplomatie | `has_trade_agreement`, `has_trade_event`, `road_network`, `road_between_cities`, `road_touching_foreign_road`, `territory_touching_foreign`, `peaceful_borders`, `spy_in_foreign_capital`, `tower_watching_foreign`, `fortified_unit_touching_foreign`, `hostile_territory_incursion` |
+| Combat avancé | `city_captured_then_abandoned`, `ranking` |
+| Divin / récit | `deity_chosen`, `quest_done`, `quest_claimed`, `flavor_read`, `is_newbie` |
+
+Vérifications relatives au récit : les récompenses (`quest_rewards.php`, y compris `addDevotionBonusPoints`) et les `GENERATORS` (`pick_celestial_direction`, `pick_target_coords`) existent aussi. Les checkers proposés plus bas (réputation, faveur, kills cumulés) ne sont **pas** en jeu.
 
 ## Compteurs utiles
 
 Certains objectifs doivent être suivis de manière cumulative.
 
-| Compteur | Usage |
+> **Non implémenté.** Aucun de ces compteurs n'existe. Le code ne conserve pas de totaux exploitables pour les quêtes : les états sont des snapshots (`status.json`), le combat par victoires (`has_combat_victory` avec niveaux `__COMBAT_*_VICTORY__`), l'exploration via `know_ground`, pas de total `kills_total`, `crafted_total`, `resources_traded`, etc.
+
+| Compteur (proposé) | Usage prévu |
 |----------|-------|
 | `kills_total` | Quêtes de combat |
 | `crafted_total` | Quêtes d'artisanat |
@@ -107,6 +112,6 @@ Certains objectifs doivent être suivis de manière cumulative.
 
 ## Questions ouvertes ou réponses
 
-1. Seule la faveur décroît avec le temps.
-2. Le choix de divinité de fin d'initiation est modifiable, mais à grand prix.
-3. Les sanctuaires sont le lieu de communication avec les dieux. Quand le joueur a accumulé une certaine réputation, les dieux lui demandent de figurer dans sa ville sanctuaire, ou de faire construire un autel à leur gloire. Cela active ensuite la voix des dieux via les prêtres.
+1. Seule la faveur décroît avec le temps. **Attention** : en pratique c'est l'usure des points de dévotion qui décroît (1 % par fenêtre, `WEAR_PERCENT`), pas une « faveur » ; la réputation/faveur telle que décrite ici n'existe pas en jeu.
+2. Le choix de divinité de fin d'initiation est modifiable, mais à grand prix. **Implémenté et sans coût monétaire** (`set_deity.php`) : le changement est libre une fois la quête porte débloquée (Aerin a parlé), mais retirer une déité abandonne ses quêtes liées, purge ses titres et applique un malus de 30 % sur le stock de dévotion restant (`applyDevotionMalusPercent(30)`).
+3. Les sanctuaires sont le lieu de communication avec les dieux. Quand le joueur a accumulé une certaine réputation, les dieux lui demandent de figurer dans sa ville sanctuaire, ou de faire construire un autel à leur gloire. Cela active ensuite la voix des dieux via les prêtres. **Non implémenté** : aucun système de sanctuaire/autel/prêtres dans le code.

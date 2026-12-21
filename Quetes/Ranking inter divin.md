@@ -18,7 +18,9 @@
 
 
 
-#### Systeme a implementer
+#### Systeme implemente (verifie contre common/includes/devotion_manager.php)
+
+> Statut : sections 1 a 6 = systeme reellement en jeu (classe `DevotionManager`, evaluation via `devotion_manager.php`). Les sections "Deepseek", "Gemini" et "Jauge de Ferveur" plus bas sont des alternatives de conception non retenues.
 
 ## 1. Deux classements, deux finalités
 
@@ -35,9 +37,9 @@ Chaque déité est jugée sur deux objectifs, plus une métrique de départage :
 
 |Déité|Objectif A|Objectif B|Départage|
 |---|---|---|---|
-|**Kael**|Unités de combat (`Unit::isMilitary()`)|Territoire (nombre de cases possédées)|Unités de combat|
-|**Erya**|Prestige de l'empire|Réseau de routes (somme de `getRoad()` sur toutes les cases)|Prestige|
-|**Toran**|Or (somme des bourses en cuivre brut)|Territoire visible (union des disques de vision des acteurs possédés)|Or|
+|**Kael**|Unités de combat (`Unit::isMilitary()`, + bonus fortifications actives : fortification1/2 = +1, fortification3 = +2)|Territoire (cases possédées + cases de ZoC uniques des unités, `metricTerritory`)|Territoire|
+|**Erya**|Prestige de l'empire (index géométrique total × moyenne, `metricPrestige`)|Développement = routes + irrigation + population (`metricDevelopment`)|Prestige|
+|**Toran**|Richesse = bourses + inventaires valorisés au prix de vente NPC (`metricWealth`)|Territoire visible (union des disques de vision des acteurs possédés)|Richesse|
 
 ## 3. Classement de compétition par déité
 
@@ -102,8 +104,11 @@ Conséquence assumée de l'ex aequo : un groupe à égalité qui franchit un seu
 - Évaluation **une fois par date UTC**, en fin de tour.
 - Deux garde-fous : marqueur global `status.json.last_devotion_date` et date par joueur `devotion_last_evaluation_date`. Un joueur déjà évalué aujourd'hui est ignoré entièrement, même si la board a changé.
 - Les jours manqués ne sont pas rattrapés.
-- Les points ne diminuent jamais : perte de titre ou delta nul/négatif ne retirent rien. Seul le script admin `reset_devotion.php` efface l'état.
+- **Usure par fenêtre** : une fois par fenêtre d'évaluation, le stock positif de chaque joueur rankable perd `floor(1 %)` (`WEAR_PERCENT = 1`). Sous 100 points, `floor(1 %) = 0` : les petits stocks sont épargnés. La perte de titre ou un delta négatif ne retirent rien d'autre. Toute l'usure est journalisée (`Devotion wear: N players, X points worn`).
+- **Malus d'abandon de déité** : retirer une déité (request `set_deity.php`) purge ses titres, abandonne ses quêtes et applique un malus de 30 % sur le stock de dévotion restant (`applyDevotionMalusPercent(30)`).
+- Seul un script admin `reset_devotion.php` est prévu pour effacer l'état (cité dans `docs/plans/PLAN-JSONDATA-OPTIMIZE.md` et `PLAN-FINAL-PVP-QUESTS.md`) : il n'existe pas encore dans le code.
 - La série de jours est un affichage, pas un bonus de points. Aucun token faveur, aucune notification, aucun cycle.
+- En complément du titre quotidien, la file de récompenses de quêtes peut ajouter des points bonus au stock (`addDevotionBonusPoints`).
 
 **En une ligne** : métriques de board → rangs par déité → combiné + départage → positions partagées → paliers cumulatifs → 1 point par palier et par jour → total cumulé affiché dans le classement Dévotion.
 

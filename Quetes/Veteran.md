@@ -1,5 +1,7 @@
 
 
+> **Statut : DESIGN FUTUR, NON IMPLÉMENTÉ.** Aucun système d'XP vétéran, de spécialité ou de bonus dynamique n'existe dans le code de KlodWorld (vérifié : pas de gestionnaire vétéran ; les unités ont un profil statique défini dans `units.xml`). Ce document restera un brainstorm tant que le système n'est pas codé.
+
 Les unités VETERAN gagnent des bonus automatiquement a force de faire différentes actions.
 
 Aucun gestion côté joueur

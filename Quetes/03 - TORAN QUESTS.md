@@ -4,6 +4,8 @@ Il veut **voir le monde, découvrir, commercer, prendre des risques, malin** + *
 ____
 # Nouvelles Quêtes
 
+> **Statut : DESIGN FUTUR, NON IMPLÉMENTÉ.** Aucune de ces quêtes n'est dans `common/param/rules/quests.xml` (le seul système en jeu : 22 quêtes réparties entre welcome, best_army et fallen_celestial, sans déclinaison par divinité). Les packs "Validées ! A implémenter en jeu" plus bas sont **validés en conception, pas en jeu** : rien n'est codé.
+
 
 
 

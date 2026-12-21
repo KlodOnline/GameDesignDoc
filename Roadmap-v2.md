@@ -18,9 +18,9 @@
 - [x] Commande `/clear`
 - [x] Rate-limiter de reconnexion
 - [x] Notifications joueur (logs)
-- [ ] Canaux de clan
-- [ ] Logs et traçabilité du chat
-- [ ] Chat de groupe (canal personnalisé)
+- [ ] Canaux de clan (non implémenté : chat global et whisp uniquement)
+- [ ] Logs et traçabilité du chat (historique RAM uniquement)
+- [ ] Chat de groupe (canal personnalisé) (non implémenté : pas de notion de canal)
 
 ## v0.2 — MONDE & TERRAIN
 
@@ -30,9 +30,9 @@
 - [x] Système de reshape du terrain
 - [x] Système de perte de territoire
 - [x] Irrigation interdite sur cases de ville
-- [ ] Terrain qui évolue avec le temps
-- [ ] Saisons (climat)
-- [ ] Génération spontanée de pistes
+- [x] Terrain qui évolue avec le temps (`possibleNaturalTransitions`, NATURAL_DRIFT)
+- [ ] Saisons (climat) (PARTIEL : climat statique par latitude, sprites saisonnières sans cycle temporel)
+- [x] Génération spontanée de pistes (`packRoadByPassage`)
 - [ ] Monde échelle 1:1 (v2.0)
 
 ## v0.3 — VILLES
@@ -45,8 +45,8 @@
 - [x] Production / file de production
 - [x] Ressources spéciales en ville
 - [x] Bâtiments de marché (config XML)
-- [ ] Dissoudre une unité dans la ville (DISBAND transfère ressources)
-- [ ] Règle de spawn des colons (ville morte → colon seulement si 0 ville ET 0 colon)
+- [ ] Dissoudre une unité dans la ville (DISBAND PARTIEL : les ressources chutent en loot au sol, pas de transfert direct à la ville)
+- [ ] Règle de spawn des colons (ville morte → colon seulement si 0 ville ET 0 colon) (non implémenté : settler donné à la création du joueur)
 
 ## v0.4 — INVENTAIRE & ÉCHANGE
 
@@ -65,7 +65,7 @@
 - [x] Craft dans les villes
 - [x] Production, inventaire des traits
 - [x] Moral des unités et consommation de ressources
-- [ ] Points de Culture (oisifs → culture, déblocages)
+- [ ] Points de Culture (oisifs → culture, déblocages) (non implémenté : les oisifs sont réaffectés au travail)
 
 ## v0.6 — INTERFACE & INTERNATIONALISATION
 
@@ -77,9 +77,9 @@
 - [x] Tooltip au survol (unité, terrain, propriétaire)
 - [x] Panel stat du monde
 - [ ] Révision complète du GUI (unifié/cohérent)
-- [ ] Barre de progression / frise du temps (1.0++)
+- [ ] Barre de progression / frise du temps (1.0++) (PARTIEL : dates de fin affichées, barre de progression uniquement en recrutement)
 - [ ] Chaînage d'ordres (1.0++)
-- [ ] Renommer unités/villes (1.0++)
+- [ ] Renommer unités/villes (1.0++) (implémenté via `set_rename.php` avec contrôle modération)
 
 ## v0.7 — COMBAT
 
@@ -88,7 +88,7 @@
 - [x] Prise de ville
 - [x] PvP
 - [x] Ajustements d'équilibrage
-- [ ] Distinguer ordre MOVE et ATTAQUE
+- [ ] Distinguer ordre MOVE et ATTAQUE (non implémenté : pas d'ordre ATTAQUE, le combat est déclenché par le déplacement)
 
 ## v0.8 — UNITÉS
 
@@ -105,9 +105,9 @@
 - [x] Multi-bateau au choix
 - [x] Option cabotage
 - [x] Barbares (IA mobs)
-- [ ] Ordre "greffe" (groupement d'unités)
-- [ ] Gestion des unités comme élément de population
-- [ ] Rattachement d'unité à une autre ville
+- [ ] Ordre "greffe" (groupement d'unités) (non implémenté)
+- [x] Gestion des unités comme élément de population (implémenté : `extra_population += unitTroops`)
+- [ ] Rattachement d'unité à une autre ville (non implémenté)
 - [ ] Baby-sitting de compte (1.0++)
 
 ## v0.9 — ESPIONNAGE
@@ -115,10 +115,10 @@
 - [x] Espions
 - [x] Contre-espionnage
 - [x] Rumeurs d'intrusion
-- [ ] Détection de l'espion en mouvement
-- [ ] Limite d'un espion infiltré par ville
-- [ ] Espions invisibles ne comptent pas dans le "crowded"
-- [ ] Rumeurs améliorées (civil/militaire, pas d'alerte alliés)
+- [ ] Détection de l'espion en mouvement (non implémenté : détection uniquement de l'espion infiltré statique)
+- [ ] Limite d'un espion infiltré par ville (non implémenté)
+- [x] Espions invisibles ne comptent pas dans le "crowded"
+- [ ] Rumeurs améliorées (civil/militaire, pas d'alerte alliés) (PARTIEL : distinction civil/militaire OK, mais les alliés reçoivent des alertes)
 
 ## v0.10 — ÉCONOMIE & COMMERCE
 
@@ -126,9 +126,9 @@
 - [x] Échange de stuff entre unités et villes amies
 - [x] Message box (gamemails)
 - [x] Filtres de gamemails
-- [ ] Marchand PNJ (monnaie de régulation)
-- [ ] Commerce entre joueurs
-- [ ] Échange verrouillable
+- [x] Marchand PNJ (monnaie de régulation) (`magic_trader.php`, slots BUY/SELL)
+- [x] Commerce entre joueurs (`execute_player_trade.php`, droit TRADE)
+- [ ] Échange verrouillable (non implémenté : l'ordre TRADE est différé, aucun verrouillage)
 
 ## v0.11 — JOUEURS & SOCIÉTÉ
 
@@ -140,9 +140,9 @@
 - [x] Panel joueur (stats)
 - [x] Logs d'empire
 - [x] Meilleur placement des nouveaux venus
-- [ ] Traité d'amitié étendu (voir relations alliés)
-- [ ] Trêve de la nuit
-- [ ] Options/Divinités (menu de sélection)
+- [ ] Traité d'amitié étendu (voir relations alliés) (PARTIEL : droits ALLY PASSAGE/TRADE/MAP_SHARE/VISION implémentés, pas d'entité de clan)
+- [ ] Trêve de la nuit (non implémenté)
+- [x] Options/Divinités (menu de sélection) (`deity-panel.js`, request SET_DEITY)
 
 ## v0.12 — ADMIN & MODÉRATION
 
@@ -150,8 +150,8 @@
 - [x] Fonctionnalités admin
 - [x] Analytics (Rybbit / Plausible)
 - [x] KlodReviewAI
-- [ ] Système de modération (Modo/Dev sans jouer)
-- [ ] Accès aux logs du jeu pour modération
+- [ ] Système de modération (Modo/Dev sans jouer) (PARTIEL : interface admin + modération IA des noms, pas de rôle distinct)
+- [ ] Accès aux logs du jeu pour modération (non implémenté)
 
 ## v0.13 — QUÊTES & TUTORIEL
 
@@ -161,7 +161,7 @@
 - [x] Quêtes multi-pages (flavor narrative)
 - [x] Objets divins (Time Catalyst)
 - [x] Animations (sparkles, snowfall)
-- [ ] Tableau d'honneur / leaderboard par quêtes
+- [ ] Tableau d'honneur / leaderboard par quêtes (non implémenté : leaderboard par glory et 6 chemins uniquement)
 - [ ] Nouvelles quêtes divines (1.0++)
 
 ## v0.14 — INFRASTRUCTURE
@@ -174,8 +174,8 @@
 - [x] Reverse proxy (FrankenPHP)
 - [x] Healthcheck
 - [x] Outils de dev (linter, phpcsfixer, etc.)
-- [ ] Monde de Demo reset mensuel (1.0)
-- [ ] Monde permanent "Maximus" (1.0)
+- [ ] Monde de Demo reset mensuel (1.0) (non implémenté : aucune automatisation de reset)
+- [ ] Monde permanent "Maximus" (1.0) (non implémenté)
 
 ## v0.15 — QUALITÉ DE VIE
 
@@ -185,7 +185,7 @@
 - [x] UI & Quality of Life (#156)
 - [x] Bug Fixes and UI Improvements (#188)
 - [x] Correctifs de sécurité (#189)
-- [ ] Easter egg (case Poulpe)
+- [ ] Easter egg (case Poulpe) (non implémenté)
 
 ---
 
@@ -204,10 +204,10 @@
 
 ## v1.x — AMÉLIORATIONS (ex-1.0++)
 
-- [ ] Barre de progression des ordres en cours
-- [ ] Renommer unités et villes (avec contrôle modo)
+- [ ] Barre de progression des ordres en cours (PARTIEL : dates de fin affichées, barre de progression uniquement en recrutement)
+- [x] Renommer unités et villes (avec contrôle modo) (`set_rename.php`)
 - [ ] Skins civilisation (look différent)
-- [ ] Gestion des saisons (climat hebdomadaire)
+- [ ] Gestion des saisons (climat hebdomadaire) (PARTIEL : climat statique par latitude)
 - [ ] Chaînage des ordres
 - [ ] Baby-sitting de compte
 - [ ] Mondes "flash" (TIC à 30s au lieu de 5min)

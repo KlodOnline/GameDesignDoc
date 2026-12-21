@@ -2,6 +2,8 @@
 ____
 # Nouvelles Quêtes
 
+> **Statut : DESIGN FUTUR, NON IMPLÉMENTÉ.** Ce fichier est un réservoir de brainstorm : aucune de ces quêtes n'existe dans `common/param/rules/quests.xml` (le seul système en jeu contient 22 quêtes : chaîne welcome = 11, best_army = 6, fallen_celestial = 5). Les checkers cités (`QuestManager::CHECKERS`, `combat_victories`, `has_crafters`, etc.) existent en partie dans le code mais aucun de ces déclencheurs ne leur est associé.
+
 #### Idées en vrac
 
  - J'ai perdu un truc (sur le territoire d'un joueur de même puissance théorique)
