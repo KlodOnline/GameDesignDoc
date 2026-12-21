@@ -5,7 +5,7 @@
 - **B (MINOR)** : Fonctionnalité du domaine
 - **C (PATCH)** : Correctif
 
-**Départ :** `v0.1.0` → **`v1.0.0`** = fin de BETA, jeu payant
+**Départ :** v0.1.0 → **v1.0.0** = fin de BETA, jeu payant
 
 ---
 
@@ -15,7 +15,7 @@
 - [x] JWT authentication pour le chat
 - [x] Message de bienvenue dans le chat
 - [x] Notifications Discord
-- [x] Commande `/clear`
+- [x] Commande de purge du chat (/clear)
 - [x] Rate-limiter de reconnexion
 - [x] Notifications joueur (logs)
 - [ ] Canaux de clan (non implémenté : chat global et whisp uniquement)
@@ -196,7 +196,7 @@
 - Tous les domaines v0.1 à v0.15 livrés et stabilisés
 
 ### Déploiement
-- Serveur **Maximus** (payant, branche `main`)
+- Serveur **Maximus** (payant, branche main du dépôt)
 - 1 mois gratuit (dont 2 semaines protection débutant)
 - Serveurs **EU** supplémentaires si saturation
 

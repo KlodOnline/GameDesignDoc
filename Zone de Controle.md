@@ -26,4 +26,4 @@ Sont considérées comme **en conflit** les relations **Hostiles** ou **En Guerr
  - Les ZoC sont appliquées par hostilité et non pas par unité. Si vous êtes sous la ZoC d'une unité (a) d'un joueur (A) et que vous voulez aller sur une case sous la ZoC d'une unité (b) d'un joueur (B), cela est interdit.
 
 ## ZoC de siège
-Les unités statiques (forts, camps militaires, mouvements 0) exercent une ZoC spéciale en relation **WAR ou HOSTILE** : elle bloque l'exploitation des ressources des cases adjacentes appartenant à l'ennemi (`siege_zoc`, renvoyé par `groundBlockerReason`).
+Les unités statiques (forts, camps militaires, mouvements 0) exercent une ZoC spéciale en relation **WAR ou HOSTILE** : elle bloque l'exploitation des ressources des cases adjacentes appartenant à l'ennemi (ZoC de siège signalée par le blocage de l'exploitation).

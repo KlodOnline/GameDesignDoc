@@ -17,13 +17,13 @@ Le principe des tours de jeu est un classique des anciens MMORTS web, le **_TIC_
 **Pour faciliter tout le système de jeu, il faut trouver moyen de rendre toute action dans l'interface comme un "ordre" soumis au TIC.**. Même les actions "évidentes" comme renommer une ville ou décharger quelque chose de l'inventaire.
 
 ## Ordre d'action
-Le pipeline de résolution d'un TIC suit l'ordre du `turn_manager` (`playTurn`) :
+Le pipeline de résolution d'un TIC suit l'ordre ci-dessous :
 
  0. **Verrouillage** : le serveur verrouille les connexions et stabilise l'état (les sauvegardes web en cours attendent la fin du tour)
  1. **Nettoyage et chargement** : les collections (joueurs, terrains, sources, villes, unités, loots, ordres, inventaires, diplomatie) sont purgées puis rechargées depuis la base
- 2. **Diplomatie** (`diplomacyTurn`) : création des relations manquantes, application des propositions arrivées à terme
- 3. **Usure des sources** (`sourceWear`) : une source exploitée perd 1 volume, une source vierge ne s'use pas
- 4. **Tour des villes** (`cityTurn`) :
+ 2. **Diplomatie** : création des relations manquantes, application des propositions arrivées à terme
+ 3. **Usure des sources** : une source exploitée perd 1 volume, une source vierge ne s'use pas
+ 4. **Tour des villes** :
     - exploitation du terrain par les travailleurs (production)
     - fabrication d'objets (artisanat)
     - avancement des constructions (bâtiments en cours)
@@ -32,24 +32,24 @@ Le pipeline de résolution d'un TIC suit l'ordre du `turn_manager` (`playTurn`) 
     - croissance si ressources et nourriture disponibles
     - vérification du niveau et extension du territoire
     - contre-espionnage : détection passive des espions infiltrés
- 5. **Tour des unités** (`unitTurn`) :
+ 5. **Tour des unités** :
     - moral : les unités sur un terrain sans production de nourriture (désert, banquise…) perdent 1 pt (/100) ; 0 = destruction
     - les unités en garnison dans une ville amie récupèrent 1 pt de moral gratuitement
     - autres unités : 1 nourriture consommée = 1 pt de moral récupéré
- 6. **Décrément des ordres** (`turnOrderDecrease`) : les délais des ordres en cours diminuent
- 7. **Exécution des ordres** (`turnOrderExecute`) : les unités bougent, combattent, attaquent, ramassent, construisent. Les ordres bloqués (case occupée) sont repoussés en fin de pile et **réessayés** tant que la situation progresse. Si deux unités s'attaquent mutuellement, un seul combat a lieu : l'unité ayant le score "Moral (1 à 100) + 1D50" a l'initiative
- 8. **Report** (`turnOrderPostponeFallback`) : les ordres encore bloqués sont reportés au tour suivant
- 9. **Vérifications de sécurité** (`unitSafetyChecks`) : les unités en position invalide (territoire ennemi sans passage, espion infiltré hors ville étrangère…) sont corrigées ou annulées
- 10. **Joueurs** (`playerTurn`) : gestion des joueurs inactifs (abandon/défaite)
- 11. **Quêtes** (`questCheck`) : vérification des objectifs de quêtes
- 12. **Barbares** (`npcTurn`) : les IA jouent leur tour (déplacement, attaque, conversion, recrutement)
- 13. **Dégradation des loots** (`lootWear`) : -1 volume/tour par item donné au Marchand Magique ; le loot coulé en océan disparaît
- 14. **Commerce** (`tradeTurn`) : échanges entre joueurs et marchés (Marchand Magique)
+ 6. **Décrément des ordres** : les délais des ordres en cours diminuent
+ 7. **Exécution des ordres** : les unités bougent, combattent, attaquent, ramassent, construisent. Les ordres bloqués (case occupée) sont repoussés en fin de pile et **réessayés** tant que la situation progresse. Si deux unités s'attaquent mutuellement, un seul combat a lieu : l'unité ayant le score "Moral (1 à 100) + 1D50" a l'initiative
+ 8. **Report** : les ordres encore bloqués sont reportés au tour suivant
+ 9. **Vérifications de sécurité** : les unités en position invalide (territoire ennemi sans passage, espion infiltré hors ville étrangère…) sont corrigées ou annulées
+ 10. **Joueurs** : gestion des joueurs inactifs (abandon/défaite)
+ 11. **Quêtes** : vérification des objectifs de quêtes
+ 12. **Barbares** : les IA jouent leur tour (déplacement, attaque, conversion, recrutement)
+ 13. **Dégradation des loots** : -1 volume/tour par item donné au Marchand Magique ; le loot coulé en océan disparaît
+ 14. **Commerce** : échanges entre joueurs et marchés (Marchand Magique)
  15. **Sources** : nettoyage des sources devenues illégales, puis génération de nouvelles sources sur la map
- 16. **Évolution du monde** (`worldEvolution`) : les terrains changent (drift naturel, usure des routes/irrigations, reconquête des territoires)
+ 16. **Évolution du monde** : les terrains changent (drift naturel, usure des routes/irrigations, reconquête des territoires)
  17. **Purge des messages** : suppression des anciens logs et messages
  18. **Dévotion et rangs** : évaluation de la dévotion (fenêtres périodiques), mise à jour des rangs des voies et classements
- 19. **Sauvegarde** (`saveAll`) : tout l'état du monde est persisté
+ 19. **Sauvegarde** : tout l'état du monde est persisté
  20. **Rang** : envoi des ultimatums diplomatiques arrivés à terme, écriture des snapshots de classement
  21. **Déverrouillage** : le serveur est déverrouillé, les nouveaux ordres sont acceptés pour le tour suivant
  22. **Finalisation** : publication des slots de départ libres, purge des vieux snapshots de classement

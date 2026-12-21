@@ -13,21 +13,21 @@ Le Système est implémenté, avec panneau de suivi, popup de narration, et édi
 
 ### Cycle de vie
 Chaque quête traverse les états automatiquement :
-- **locked** → **available** : conditions de déverrouillage remplies (`unlock`, ex. avoir une ville, quête précédente réclamée et délai écoulé, ou classement atteint)
+- **locked** → **available** : conditions de déverrouillage remplies (avoir une ville, quête précédente réclamée et délai écoulé, ou classement atteint)
 - **available** → **active** : acceptation automatique (pas d'action joueur)
-- **active** → **completed** : objectifs remplis (vérifié chaque TIC via `QuestManager::checkAllPlayers`)
+- **active** → **completed** : objectifs remplis (vérifié chaque TIC par le moteur de quêtes)
 - **completed** → **claimed** : joueur clique sur le bouton Réclamer
 
 ### Vérifications (12 classes de conditions)
-Chaque quête utilise des classes de conditions (`has_city`, `has_building`, `has_unit`, `has_producing_unit`, `produces_resource`, `know_ground`, `know_ground_personal`, `unit_at_capital`, `workers_building`, `ranking`, `quest_claimed`, `deity_chosen`), un générateur (`pick_celestial_direction`), et on peut en coder un nouveau dans `quest_checkers.php`.
+Chaque quête repose sur des classes de conditions vérifiables (ville fondée, bâtiment construit, unité possédée, unité en production, ressource produite, cases révélées, unité proche de la capitale, workers sur un chantier, position au classement, quête réclamée, divinité choisie), un générateur de paramètres à l'activation (direction céleste), et le moteur peut être étendu avec une nouvelle condition.
 
 ### Récompenses
 - Ressources (bois, pierre, nourriture, etc.)
 - Unités spéciales
-- Pièces (cuivre, argent, or), barres (acier, or), time_catalyst
+- Pièces (cuivre, argent, or), barres (acier, or), Time Catalyst
 - Déverrouillage de quêtes suivantes
 
 ## À faire (évolutions futures)
 - Points d'honneur et scoreboard
 - Dégradation de l'honneur avec le temps
-- (Le système de divinités est implémenté : choix d'une divinité au joueur via la quête `deity_chosen`, voir la dévotion.)
+- (Le système de divinités est implémenté : choix d'une divinité au joueur via la quête de fin d'initiation, voir la dévotion.)

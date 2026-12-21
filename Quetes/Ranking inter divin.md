@@ -118,8 +118,8 @@ Conséquence assumée de l'ex aequo : un groupe à égalité qui franchit un seu
 ______________________
 
 #### Deepseek
-activité(j)  = min( métrique_jour(j) / médiane_jour(divinité) , 2.0 )
-difficulté(j) = min( métrique_jour(j) / médiane_jour(divinité) , 2.0 )   // ou médiane du décile en V1
+activité(j)  = minimum entre ( métrique du jour ÷ médiane du jour de la divinité ) et 2,0
+difficulté(j) = minimum entre ( métrique du jour ÷ médiane du jour de la divinité ) et 2,0 (ou médiane du décile en V1)
 points(j)    = Base × (1 + activité(j)) × (1 + difficulté(j))
 
 #### Gemini
@@ -168,7 +168,7 @@ Si tu n'as rien entraîné (ratio 0) → **+0**.
 
 ### 1. Remplace les maths par une **Jauge de Ferveur** à 3 états
 
-Au lieu d'un multiplicateur de 0.0 à 2.0, le joueur voit simplement son **Gain du jour** (ex. `50 pts` parce qu'il est 1er) et un statut visuel sur sa jauge quotidienne :
+Au lieu d'un multiplicateur de 0.0 à 2.0, le joueur voit simplement son **Gain du jour** (ex. 50 pts parce qu'il est 1er) et un statut visuel sur sa jauge quotidienne :
 
 - **Dieu indifférent (0 % — Gris) :** Tu n'as pas progressé aujourd'hui. Récompense du jour : **0 pt**. _(Tooltip : « Kael attend une conquête ou un recrutement aujourd'hui pour bénir votre rang. »)_
     

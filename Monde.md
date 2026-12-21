@@ -2,7 +2,7 @@
 
 
 ## Types de Terrains
-- **Océan, plaines, forêts, montagnes, déserts, toundra, etc.** : Tous implémentés. Les types incluent : océan, côte, estran (foreshore), rivière, plaine, forêt, montagne, marais (swamp), désert, savane, jungle, steppe, toundra, banquise, brouillard (fog), et leurs variantes collines (plainHill, forestHill, jungleHill, savanaHill, steppeHill, toundraHill, desertHill, banquiseHill).
+- **Océan, plaines, forêts, montagnes, déserts, toundra, etc.** : Tous implémentés. Les types incluent : océan, côte, estran, rivière, plaine, forêt, montagne, marais, désert, savane, jungle, steppe, toundra, banquise, brouillard, et leurs variantes collines (collines de plaine, de forêt, de jungle, de savane, de steppe, de toundra, de désert, de banquise).
 - **Système Climatique** : Zones de température et d'humidité générées procéduralement.
 - **Rivières** : Générées automatiquement depuis les montagnes jusqu'à l'océan.
 - **Côtes et Îles** : Zones littorales générées avec garantie d'accès aux îles.
@@ -42,7 +42,7 @@ Les unités peuvent modifier le territoire via des ordres dédiés :
 Les **pistes/routes** et les **irrigations** s'usent si elles ne sont pas entretenues (cf. détails en section [Usure des aménagements](#usure-des-aménagements)).
 
 ## Vie du territoire (WIP)
-Les calculs de zones chaude/tempérée/froide/humide sont en place. L'évolution naturelle du terrain est implémentée : passage `worldEvolution` exécuté chaque TIC (`NATURAL_DRIFT_PROBA = 0.025`, soit environ 1 événement tous les 4032 TIC = 2 semaines, par case éligible).
+Les calculs de zones chaude/tempérée/froide/humide sont en place. L'évolution naturelle du terrain est implémentée : passage d'évolution du monde exécuté chaque TIC (probabilité de dérive naturelle de 2,5 %, soit environ 1 événement tous les 4032 TIC = 2 semaines, par case éligible).
 
 ### Drift naturel
 Une case a une chance de changer de type chaque TIC si elle est **éligible** :
@@ -52,10 +52,10 @@ Une case a une chance de changer de type chaque TIC si elle est **éligible** :
  - elle n'est pas entourée de cases du même type qu'elle
  - son climat et son humidité sont complets
 
-La probabilité de transition est `NATURAL_DRIFT_PROBA` pondérée par le nombre de voisins favorables (`chances / 6`). Les transitions possibles dépendent des familles de terrains (cf. `possibleNaturalTransitions` : plaine, savane, désert, forêt/jungle selon le climat, etc.).
+La probabilité de transition est la probabilité de dérive pondérée par le nombre de voisins favorables (chances sur 6). Les transitions possibles dépendent des familles de terrains (cf. transitions : plaine, savane, désert, forêt/jungle selon le climat, etc.).
 
 ### Usure des aménagements
- - **Pistes/routes** : usure de `ROAD_WEAR` (1) par TIC sur une case **vide** de toute unité ; gelée sur une case de ville (elle est entretenue par `processCityRoads`) ; remise à zéro si le terrain devient illégal.
+ - **Pistes/routes** : usure de 1 point par TIC sur une case **vide** de toute unité ; gelée sur une case de ville (elle est entretenue par la ville) ; remise à zéro si le terrain devient illégal.
  - **Irrigations** : +1 par TIC si la case est **exploitée en nourriture**, -1 sinon. À 0, l'irrigation se termine et le terrain se transforme (20 % de chance en forêt/jungle selon le climat, marais, variante colline si le terrain est en colline ; le désert est exclu).
  - Une case exploitée ou sur une ville ne dérive pas (gelée).
 
@@ -71,7 +71,7 @@ Tempêtes qui frappent aléatoirement le monde. Effets sur 1 rayon autour de l'i
 Des pistes peuvent apparaître spontanément sur la carte au fil du temps.
 
 ### Partout (obsolète, remplacé par le drift naturel)
-Les anciennes règles d'évolution "hors contrôle des joueurs" (ci-dessous) sont **remplacées** par le drift décrit plus haut (NATURAL_DRIFT_PROBA par TIC, sans fenêtre "une fois par jour").
+Les anciennes règles d'évolution "hors contrôle des joueurs" (ci-dessous) sont **remplacées** par le drift décrit plus haut (probabilité de dérive 2,5 % par TIC, sans fenêtre "une fois par jour").
 
 #### Anciennes règles (avant implémentation du drift)
  - une case plaine entourée de plaine ou de savane en zone chaude devient une savane

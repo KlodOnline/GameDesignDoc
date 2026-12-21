@@ -71,7 +71,7 @@ Il devrait toujours exister des quêtes 1:1 entre les positives et négatives. L
  - Récolter du violet : +5
  - Produire un Objet final Bleu : +1
  - Produire un Objet final Violet : +5
- - Produire un bâtiment Rang 1 => +1 / Rang 2 => +2 / Rang 3 => +4
+ - Produire un bâtiment : Rang 1 = +1 / Rang 2 = +2 / Rang 3 = +4
 ###### Quêtes négatives
  - Prestige moyen trop bas : avoir une ville avec un écart à la moyenne de 50% ou plus : -1
  - Prestige moyen trop bas : avoir une ville avec un écart à la moyenne de 100% ou plus : -5 

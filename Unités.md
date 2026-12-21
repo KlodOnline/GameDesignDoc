@@ -32,9 +32,7 @@ Il existe 4 catégories fonctionnelles d'unités, chacune avec sa propre logique
 Unités de combat, défense et siège. Elles progressent via l'ordre **UPGRADE** en ville, qui les fait monter en tier d'équipement.
 
  Chaîne principale (Infanterie) :
-```
 milice ──▶ brfighter ──▶ irfighter ──▶ legion
-```
 
 Branches latérales (progression via UPGRADE) :
 - **Archers** : archer ──▶ crossbowman
@@ -49,11 +47,9 @@ Les unités **reaper** récoltent **toutes** les ressources disponibles sur le t
 
 Le reaper progresse via **UPGRADE** en 4 paliers, chaque palier ajoutant des travailleurs au camp.
 
-```
 reaper1 (1 worker) ──▶ reaper2 (2 workers) ──▶ reaper3 (2 workers) ──▶ reaper4 (3 workers)
-```
 
-Le reaper peut se transformer en **camp** fixe via l'ordre **MORPH** (ex: `camp_reaper1`), ce qui conquiert le territoire adjacent.
+Le reaper peut se transformer en **camp** fixe via l'ordre **MORPH** (ex: camp de récolte 1), ce qui conquiert le territoire adjacent.
 
 ### Transporteuses (économie)
 Unités dédiées au transport de ressources. Progressent via **UPGRADE** : plus grosse capacité d'inventaire et meilleure vitesse.
@@ -64,11 +60,9 @@ Unités dédiées au transport de ressources. Progressent via **UPGRADE** : plus
 ### Modificatrices de terrain (craft)
 Unités qui aménagent le territoire. Progressent via **UPGRADE** : chaque tier débloque de nouveaux ordres terrain.
 
-```
 laborer ──▶ drainer ──▶ masons ──▶ engineers
 (pistes)   (+irriguer,   (+routes)  (+ponts)
             +assécher)
-```
 
 ## Caractéristiques
 Les unités ont des caractéristiques :
@@ -123,7 +117,7 @@ Le loot d'une unité morte contient les ressources qui ont servi à la construir
 Deux ordres permettent de transformer une unité : ils sont distincts et ne se substituent pas :
 
 - **MORPH** : transformation *bidirectionnelle* (A ↔ B), gratuite et rapide. Exemple : reaper ↔ camp_reaper, milice ↔ fort en bois. Peut se faire n'importe où sur le terrain. L'ID de l'unité est conservé.
-- **UPGRADE** : progression *one-way* (A → B, sans retour) vers une unité plus puissante. Se fait **en ville uniquement**, coûte du temps, requiert les bâtiments appropriés (ex: `cabane_recolte` pour recruter et upgrader un reaper). L'ID de l'unité est conservé.
+- **UPGRADE** : progression *one-way* (A → B, sans retour) vers une unité plus puissante. Se fait **en ville uniquement**, coûte du temps, requiert les bâtiments appropriés (ex: la cabane de récolteurs pour recruter et upgrader un reaper). L'ID de l'unité est conservé.
 
 ## Campement
 Les unités récolteuses et militaires peuvent se transformer en **structures statiques** via l'ordre **MORPH** : le reaper devient un camp de récolte, la milice devient un fort en bois, etc.
@@ -142,9 +136,9 @@ L'infiltration se fait via l'ordre **MORPH** lorsque l'espion est physiquement p
  - Le propriétaire de la ville ne peut pas voir l'espion infiltré directement
  - Chaque tour, la ville a une chance de détecter **chacun** des espions infiltrés présents sur sa case (pas de limite d'un espion par ville : tous les espions infiltrés ennemis sont traités en liste)
  - Le taux de détection (probabilité par espion, par tour) vaut :
-   `0.01 + (civils × 0.01) + (militaires × 0.05) + (espions propres × 0.1) + max(0, (50000 - population) / 10000) × 0.01`
+   0,01 + (civils × 0,01) + (militaires × 0,05) + (espions propres × 0,1) + 0,01 × (50 000 - population) / 10 000, ce dernier terme étant nul dès que la ville atteint 50 000 habitants.
    (civils, militaires et espions du propriétaire présents sur la case de la ville ; les villes PNJ et sans joueur n'ont pas de détection)
- - Si détecté, l'espion infiltré est détruit (événement **__SPY_DETECTED__** pour la ville, notification **__SPY_CAUGHT__** pour le joueur espion)
+ - Si détecté, l'espion infiltré est détruit (événement de détection pour la ville, notification pour le joueur espion)
  - Avant le tirage de détection, le champ de vue de la ville hôte est révélé en permanence au propriétaire de chaque espion infiltré : l'espion livre donc son dernier rapport même s'il est détruit ce tour
  - L'espion peut se dés-infiltrer à tout moment avec l'ordre **MORPH** (retour à l'état espion normal)
  - Si la ville est capturée ou détruite, l'espion infiltré redevient un espion normal

@@ -16,7 +16,7 @@ Certains événements sont notifié, même si l'on ne peut pas "voir" sur la map
  - Récupération d'un loot
  - Exploitation d'une ressource
 De plus le territoire donne certains avantages :
- - L'usure des routes est gelée sur une case de ville (`processCityRoads` maintient les routes des villes), et pendant la construction par une unité ; hors de ces cas, une route ou piste perd `ROAD_WEAR` (1) par tour, indépendamment de la propriété du territoire
+ - L'usure des routes est gelée sur une case de ville (la ville entretient ses routes), et pendant la construction par une unité ; hors de ces cas, une route ou piste perd 1 point d'usure par tour, indépendamment de la propriété du territoire
  - Les autres joueurs ne peuvent circuler dessus que si il y a soit **libre passage** ou mieux, soit **hostilité** ou pire
 
 ## Capture de ville

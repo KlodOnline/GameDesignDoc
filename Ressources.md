@@ -59,12 +59,12 @@ Les villes peuvent récolter autour d’elles selon un rayon dépendant de leur 
 Les travailleurs sont assignés à des cases de ressource.
 
 ### Camps de récolteurs
-L'unité universelle de récolte (**reaper**) peut se transformer en camp fixe (**camp_reaper**) pour extraire en continu.
+L'unité universelle de récolte (reaper) peut se transformer en camp fixe (camp de récolte) pour extraire en continu.
 
-Ce camp possède un travailleur par niveau (camp_reaper1/2/3/4 : 1, 2, 2, 3 travailleurs) et exploite une seule case de la ressource sur laquelle il est posé, quelle qu'elle soit (nourriture, bois, minerais).
+Ce camp possède un travailleur par niveau (camp de récolte 1/2/3/4 : 1, 2, 2, 3 travailleurs) et exploite une seule case de la ressource sur laquelle il est posé, quelle qu'elle soit (nourriture, bois, minerais).
 
 Filtrage :
-- Chaque ressource possède un type de travailleur associé (**workerType**) : les ressources primaires utilisent toutes le type `reaper`.
+- Chaque ressource possède un type de travailleur associé : les ressources primaires utilisent toutes le récolteur universel.
 - L'exploitation est gérée automatiquement par le camp universel, qui accepte tous les types de ressources primaires.
 
 Priorité :
@@ -85,7 +85,7 @@ Certains bâtiments avancés permettront de convertir une ressource secondaire e
 - **1 – Peu communes (vert)** : minerais (étain, cuivre, fer, etc.), matériaux pour constructions avancées.
 - **2 – Rares (bleu)** : minerais précieux (or, argent, etc.), matériaux pour bâtiments d'importance.
 - **3 – Très rares (violet)** : matériaux pour constructions majeures uniques.
-- **4 – Légendaires (orange)** : `time_catalyst`, ressource mythique extrêmement rare.
+- **4 – Légendaires (orange)** : Time Catalyst, ressource mythique extrêmement rare.
 
 ---
 

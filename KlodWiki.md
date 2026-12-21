@@ -28,7 +28,7 @@ ______
 - **Panneaux et Popups** - Fenêtres d'information dynamiques
 
 ### 🎯 Missions Divines
-- Système de divinités (choix de Kael/Erya/Toran via la quête `deity_chosen`) et de dévotion (évaluation périodique, classements) : implémenté
+- Système de divinités (choix de Kael/Erya/Toran via la quête de choix de divinité) et de dévotion (évaluation périodique, classements) : implémenté
 - Points d'honneur et scoreboard : à venir
 
 ### 🏛️ Gestion du Royaume
