@@ -22,10 +22,10 @@ Ces quêtes sont obligatoires et guident le joueur à travers les premières ét
 Les quêtes pour débutants suivent la chaîne de quêtes de **bienvenue**. Ce n'est pas une ligne stricte de 26 étapes : c'est un arbre de déblocages (chaque quête s'ouvre quand la précédente est réclamée). Le parcours pédagogique complet s'appuie sur les mécaniques réelles du jeu accessibles dès le début.
 
 ### Mécaniques de départ (vérifiées en jeu)
-- Le joueur commence avec **1 settler (3000 food en inventaire)** + **1 scout_cavalry** (vision 2)
+- Le joueur commence avec **1 settler (3000 food en inventaire)** + **1 éclaireur à cheval** (vision 2)
 - Ordres settler : déplacement, échange, **fonder une ville**, embarquer, dissoudre : **ne peut PAS collecter de ressources**
-- Ordres scout_cavalry : déplacement, échange, embarquer, dissoudre : **ne peut PAS collecter de ressources** (pas de transformation)
-- Le scout_cavalry a vision 2 et vitesse 1 ; le scout classique (recruté au bâtiment des éclaireurs) a vision 2, vitesse 2 et peut se transformer en tour de guet (vision 3, défense 1, statique)
+- Ordres éclaireur à cheval : déplacement, échange, embarquer, dissoudre : **ne peut PAS collecter de ressources** (pas de transformation)
+- L'éclaireur à cheval a vision 2 et vitesse 1 ; le scout classique (recruté au bâtiment des éclaireurs) a vision 2, vitesse 2 et peut se transformer en tour de guet (vision 3, défense 1, statique)
 - Aucune ville au démarrage : le settler doit utiliser l'ordre fonder une ville
 - Fondation de la première ville : consomme le settler, transfère son inventaire (3000 food) à la ville
 - Après fondation : ville pop 1000, 2 workers auto-affectés à la nourriture
@@ -118,7 +118,7 @@ Le choix de la divinité est la dernière étape de cette chaîne narrative : il
 ## Notes de conception
 - Les quêtes d'initiation doivent être simples mais gratifiantes
 - Elles doivent enseigner une mécanique spécifique sans surcharger le joueur
-- L'enchaînement doit paraître naturel et fluide (unités de départ → exploration → fondation de ville → workers → atelier → craft → poste de garde → cabane → récolteurs → camps → rangershall → recrutement → exploration → combat → spécialisation)
+- L'enchaînement doit paraître naturel et fluide (unités de départ → exploration → fondation de ville → workers → atelier → craft → poste de garde → cabane → récolteurs → camps → bâtiment des éclaireurs → recrutement → exploration → combat → spécialisation)
 - Le choix de la divinité doit être présenté comme une étape importante mais pas intimidante
 - Les récompenses doivent être suffisamment substantielles pour avoir un impact réel sur le début de partie
 - Les quêtes spécifiques à chaque divinité doivent clairement illustrer le style de jeu associé à chacune

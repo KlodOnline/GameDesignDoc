@@ -196,7 +196,7 @@
 - Tous les domaines v0.1 à v0.15 livrés et stabilisés
 
 ### Déploiement
-- Serveur **Maximus** (payant, branche main du dépôt)
+- Serveur **Maximus** (payant, déployé depuis la branche principale)
 - 1 mois gratuit (dont 2 semaines protection débutant)
 - Serveurs **EU** supplémentaires si saturation
 
