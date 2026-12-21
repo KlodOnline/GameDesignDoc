@@ -16,9 +16,9 @@ Avoir des abonnés. L'argent permettrait :
  - d'avoir une entreprise et de lancer d'**autres projets** (DragonsRun, Ultimate Buhurt Championship, MaenaSola, BlackSails, DesertCars, ArticRailroads, etc.)
 
 ### Déploiement
- - Un serveur **KlodWorld** nomme *DEV-Alpha* qui utilise la branche *develop* et se met à jour toutes les **5 minutes**, et redémarre le monde si nécessaire.
- - Un serveur **KlodWorld** nomme *DEV-Beta* qui utilise la branche *main* et se met à jour tout les **jours à minuit**, et redémarre le monde si nécessaire.
- - On pousse de *develop* vers *main* quand une fonctionnalité est considérée *debuggée*.
+ - Un serveur **KlodWorld** nomme *DEV-Alpha* qui utilise la branche de développement et se met à jour toutes les **5 minutes**, et redémarre le monde si nécessaire.
+ - Un serveur **KlodWorld** nomme *DEV-Beta* qui utilise la branche principale et se met à jour tout les **jours à minuit**, et redémarre le monde si nécessaire.
+ - On pousse de la branche de développement vers la branche principale quand une fonctionnalité est considérée *debuggée*.
 
 ### Diffusion
 Large. Il faut faire connaitre le jeu un maximum, pour permettre des tests de charge. Financement : soutien volontaire mensuel (3, 5 ou 10 €, cosmétiques uniquement) ; plan de secours : abonnement de 3 €/mois pour tous. Récompenser les 50 premiers joueurs d'un accès soutien à vie ?

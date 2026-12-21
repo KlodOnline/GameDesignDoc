@@ -20,7 +20,7 @@
 
 #### Systeme implemente
 
-> Statut : sections 1 a 6 = systeme reellement en jeu (verifiable en pratique : paliers quotidiens, points HTML, onglet Dévotion). Les sections "Deepseek", "Gemini" et "Jauge de Ferveur" plus bas sont des alternatives de conception non retenues.
+> Statut : sections 1 a 6 = systeme reellement en jeu (verifiable en pratique : paliers quotidiens, points de dévotion, onglet Dévotion). Les sections "Deepseek", "Gemini" et "Jauge de Ferveur" plus bas sont des alternatives de conception non retenues.
 
 ## 1. Deux classements, deux finalités
 

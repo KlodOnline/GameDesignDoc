@@ -111,7 +111,7 @@ Ce sont les ressources fabriquées en ville à partir des ressources primaires.
 ---
 
 ## Commerce
-Le commerce local est implémenté via le système de Marché (NPC MagicTrader + slots joueurs) et le système de bourse (Purse). Voir [Commerce](Commerce.md).
+Le commerce local est implémenté via le système de Marché (marchand PNJ + slots joueurs) et le système de bourse (coffre). Voir [Commerce](Commerce.md).
 
 ---
 

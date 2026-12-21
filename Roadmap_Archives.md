@@ -7,7 +7,7 @@ ______
 ### Objectif
 Implémenter toutes les fonctionnalités du **Gameplay de base** de Klod Online, même si il y a des bugs ou des problèmes de performances.
 ### Déploiement
-Un serveur **KlodWorld** nomme *DEV-Alpha* qui utilise la branche **develop** et se met à jour toutes les **5 minutes**, et redémarre le monde si nécessaire.
+Un serveur **KlodWorld** nomme *DEV-Alpha* qui utilise la branche de développement et se met à jour toutes les **5 minutes**, et redémarre le monde si nécessaire.
 ### Diffusion
 Toutes personnes souhaitant regarder le stade de développement ou souhaitant participer au debug sont libre de s'inscrire, mais doivent être clairement averti que le jeu n'est pas jouable. On ne fait pas vraiment de pub en ligne pour le moment - ou très peu.
 ### Fonctionnalités à implémenter durant cette phase
