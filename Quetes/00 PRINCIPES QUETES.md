@@ -305,7 +305,7 @@ NIVEAU II - LE NÉGOCIANT
     
 - [PvE] Sources et marchés : Contrôler 3 sources, construire 2 bâtiments commerciaux, ou repérer plusieurs sources peu communes/supérieures.
     
-- [PvE] Horizons et routes : Découvrir 80 cases (know_ground_personal), découvrir une région éloignée de la capitale ou plusieurs biomes, ou construire/améliorer une route reliant 2 villes et transporter des ressources entre villes.
+- [PvE] Horizons et routes : Découvrir 80 cases, découvrir une région éloignée de la capitale ou plusieurs biomes, ou construire/améliorer une route reliant 2 villes et transporter des ressources entre villes.
     
 - [PvP] Réseau et hub : Avoir 2 droits diplomatiques actifs (TRADE/MAP_SHARE), être lié à 2 joueurs différents, conclure plusieurs accords ou obtenir plusieurs droits de passage, ou conclure une amitié/alliance.
     
@@ -363,7 +363,7 @@ NOTES DE DESIGN
 
 - Draft hebdomadaire : utiliser draft=true + repeatable + cooldown pour le cycle hebdomadaire, avec tirage dans le pool correspondant au niveau I-V du rating joueur.
     
-- Anti-farming PvP : exiger des cibles avec rating supérieur ou égal à 80% du rating du joueur pour les victoires PvP ; étendre combat_victories pour filtrer par force adverse.
+- Anti-farming PvP : exiger des cibles avec rating supérieur ou égal à 80% du rating du joueur pour les victoires PvP ; étendre le compteur de victoires de combat pour filtrer par force adverse.
     
 - Cohérence divine : Kael exclut Richesse/Développement pur ; Erya récompense la croissance sans expansion ; Toran interdit la Puissance (exigence d'un classement army bas).
     

@@ -127,7 +127,7 @@
 - [x] Message box (gamemails)
 - [x] Filtres de gamemails
 - [x] Marchand PNJ (monnaie de régulation)
-- [x] Commerce entre joueurs (`execute_player_trade.php`, droit TRADE)
+- [x] Commerce entre joueurs (droit d'échange TRADE)
 - [ ] Échange verrouillable (non implémenté : l'ordre TRADE est différé, aucun verrouillage)
 
 ## v0.11 — JOUEURS & SOCIÉTÉ
@@ -142,7 +142,7 @@
 - [x] Meilleur placement des nouveaux venus
 - [ ] Traité d'amitié étendu (voir relations alliés) (PARTIEL : droits ALLY PASSAGE/TRADE/MAP_SHARE/VISION implémentés, pas d'entité de clan)
 - [ ] Trêve de la nuit (non implémenté)
-- [x] Options/Divinités (menu de sélection) (`deity-panel.js`, request SET_DEITY)
+- [x] Options/Divinités (menu de sélection)
 
 ## v0.12 — ADMIN & MODÉRATION
 

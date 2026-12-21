@@ -38,71 +38,71 @@ Les quêtes pour débutants suivent la chaîne de quêtes de **bienvenue**. Ce n
 #### Fondation et exploration
 
 - **first_city** (id 0) : Fondation de la première ville
-  - Objectif : avoir **1 ville** (`has_city`)
+  - Objectif : avoir **1 ville**
   - Récompense : +200 bois, +200 pierre, +500 troupes
-  - Débloque : `resource_production`, `explore_around_1`
+  - Débloque : resource_production, explore_around_1
 
 - **resource_production** (id 14) : Produire du bois et de la pierre
-  - Objectif : produire **bois** et **pierre** simultanément (`produces_resource`)
+  - Objectif : produire **bois** et **pierre** simultanément
   - Récompense : +500 troupes, +200 bois, +200 pierre
-  - Débloque : `primitive_workshop`
+  - Débloque : primitive_workshop
 
 - **explore_around_1** (id 4) : Première exploration (! long !)
-  - Objectif : révéler **42 cases** (`know_ground`), débloquée 2 tours après `first_city`
+  - Objectif : révéler **42 cases**, débloquée 2 tours après first_city
   - Récompense : +3000 nourriture, +500 troupes
 
 #### Atelier et craft
 
 - **primitive_workshop** (id 1) : Construire l'atelier primitif
-  - Objectif : des workers construisent un **primitiveworkshop** (`workers_building`)
+  - Objectif : des workers construisent un **primitiveworkshop**
   - Récompense : +500 troupes, 3 **time catalysts** (objets divins)
-  - Débloque : `use_time_catalyst`
+  - Débloque : use_time_catalyst
 
 - **use_time_catalyst** (id 15) : Utiliser un time catalyst
-  - Objectif : avoir un **primitiveworkshop** (`has_building`)
+  - Objectif : avoir un **primitiveworkshop**
   - Récompense : +500 troupes, +200 pierre, +200 bois
-  - Débloque : `craft_tools_weapons`
+  - Débloque : craft_tools_weapons
 
 - **craft_tools_weapons** (id 16) : Forger outils et armes primitifs
-  - Objectif : produire **primitive_tools** et **primitive_weapons** (`produces_resource`)
+  - Objectif : produire **primitive_tools** et **primitive_weapons**
   - Récompense : +500 armes primitives, +500 outils primitifs, +500 troupes
-  - Débloque : `build_harvest_hut`, `build_guard_post`
+  - Débloque : build_harvest_hut, build_guard_post
 
 #### Bâtiments militaires et civils
 
 - **build_harvest_hut** (id 2) : Construire une cabane de récolteurs
-  - Objectif : avoir une **cabane_recolte** (`has_building`)
+  - Objectif : avoir une **cabane_recolte**
   - Récompense : +200 bois, +200 pierre, +500 troupes
-  - Débloque : `first_unit_reaper`
+  - Débloque : first_unit_reaper
 
 - **first_unit_reaper** (id 12) : Recruter votre premier récolteur
-  - Objectif : avoir **1 reaper1** (`has_unit`)
+  - Objectif : avoir **1 reaper1**
   - Récompense : +100 ardoise
-  - Débloque : `first_reaper_camp`
+  - Débloque : first_reaper_camp
 
 - **first_reaper_camp** (id 17) : Déployer votre camp de récolte
-  - Objectif : avoir **1 camp_reaper1** en production (`has_producing_unit`)
+  - Objectif : avoir **1 camp_reaper1** en production
   - Récompense : +500 troupes
 
 - **build_guard_post** (id 3) : Construire un poste de garde
-  - Objectif : avoir un **guardhouse** (`has_building`)
+  - Objectif : avoir un **guardhouse**
   - Récompense : +200 bois, +200 pierre, +500 troupes
-  - Débloque : `first_unit_militia`
+  - Débloque : first_unit_militia
 
 - **first_unit_militia** (id 13) : Recruter votre première milice
-  - Objectif : avoir **1 militia** (`has_unit`)
+  - Objectif : avoir **1 militia**
   - Récompense : +100 bois dur
 
 Toutes ces quêtes sont vérifiées automatiquement à chaque TIC, sans action du joueur au-delà de cliquer "Réclamer".
 
-#### Après la chaîne welcome : divinités
-La chaîne narrative **fallen_celestial** prend le relais (débloquée 2 tours après `first_reaper_camp`) et introduit le récit Aerin : `celestial_arrival` (récompensée par l'unité aerin) puis `talk_to_aerin` (qui vérifie `deity_chosen`) :
+#### Après la chaîne de bienvenue : divinités
+La chaîne narrative de la chute des célestes prend le relais (débloquée 2 tours après first_reaper_camp) et introduit le récit Aerin : celestial_arrival (récompensée par l'unité aerin) puis talk_to_aerin (qui vérifie le choix de divinité) :
 
 - Pour Kael (guerre) : quêtes orientées vers le renforcement militaire et la conquête territoriale
 - Pour Erya (artisanat) : quêtes orientées vers l'amélioration du craft et la production de ressources
 - Pour Toran (exploration/économie) : quêtes orientées vers l'exploration avancée et l'établissement de premiers contacts
 
-Le choix de la divinité (`deity_chosen`) est la dernière étape de cette chaîne narrative : il déclenche la dévotion (évaluation périodique, classement par déité et classement général de dévotion). Les quêtes cycliques et les quêtes divines générées dynamiquement par gameplay ne sont pas encore implémentées (voir Roadmaps).
+Le choix de la divinité est la dernière étape de cette chaîne narrative : il déclenche la dévotion (évaluation périodique, classement par déité et classement général de dévotion). Les quêtes cycliques et les quêtes divines générées dynamiquement par gameplay ne sont pas encore implémentées (voir Roadmaps).
 
 ## Intégration avec le système de dévotion
 - Le choix de la divinité (`deity_chosen`) se fait dans la chaîne narrative fallen_celestial (quête `talk_to_aerin`)
