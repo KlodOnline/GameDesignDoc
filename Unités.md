@@ -40,8 +40,9 @@ Branches latérales (progression via UPGRADE) :
 - **Archers** : archer ──▶ crossbowman
 - **Cavalerie** : brfightercavalry ──▶ irfightercavalry ──▶ heavycavalry
 - **Navale** : coastguard ──▶ mediumgalley ──▶ quadrireme
+- **Engins de siège** : balista ──▶ catapult
 
-Unités sans progression (recrutement direct) : phalanx, warelephant, engins de siège (balista, catapult), espions, généraux, missidominici. Les forts sont uniquement des cibles de MORPH.
+Unités sans progression (recrutement direct) : phalanx, warelephant, catapult, espions, généraux, missidominici. Les forts sont uniquement des cibles de MORPH.
 
 ### Récolteuses (économie)
 Les unités **reaper** récoltent **toutes** les ressources disponibles sur le terrain (nourriture, bois, minerais…). Il n'y a pas de spécialisation par type de ressource.
@@ -57,7 +58,7 @@ Le reaper peut se transformer en **camp** fixe via l'ordre **MORPH** (ex: `camp_
 ### Transporteuses (économie)
 Unités dédiées au transport de ressources. Progressent via **UPGRADE** : plus grosse capacité d'inventaire et meilleure vitesse.
 
-- **Terrestre** : cariole (inv:4, vit:4) ──▶ horsedrawncariole (inv:6, vit:3) ──▶ horsedrawnwagon (inv:8, vit:3)
+- **Terrestre** : cariole (inv:4, vit:3) ──▶ horsedrawncariole (inv:6, vit:3) ──▶ horsedrawnwagon (inv:8, vit:3)
 - **Maritime** : chaland (inv:4, vit:2) ──▶ barge (inv:8, vit:3) ──▶ cabotin (inv:12, vit:4)
 
 ### Modificatrices de terrain (craft)
@@ -73,7 +74,7 @@ laborer ──▶ drainer ──▶ masons ──▶ engineers
 Les unités ont des caractéristiques :
 ### Mouvement
 #### Actuellement
-Les unités ont un score de _déplacement_ de **2 à 4** (Fast=2 / Medium=3 / Slow=4).
+Les unités ont un score de _déplacement_ de **1 à 5** (lent : espion, général, missi dominici = 1 ; rapide : balista, catapult = 5 ; les structures statiques = 0).
 Les terrains ont un score de **1 à 5** (Easy=1 / Medium=2 / Medium-Hard=3 / Hard=4 / Very Hard=5).
 L'addition du score de l'unité et du score de terrain donne le **nombre de tours** nécessaire au passage à la case suivante. Les **routes** réduisent ce coût de 1. Le score final est compris entre **1 et 12** tours (soit entre 5 minutes et 1 heure avec le TIC de 5 minutes).
 
@@ -84,14 +85,14 @@ Permet de grouper plusieurs unités pour un déplacement simultané. Le groupe s
 
 ### Vision
 #### Actuellement
-Couramment nommé **FOV** ("field of view"), c'est le nombre de cases (rayon) que voit une unité. Il y a un score d'unité, de **1 à 2**, et un bonus de terrain, de **0 à 2**.
+Couramment nommé **FOV** ("field of view"), c'est le nombre de cases (rayon) que voit une unité. Il y a un score d'unité, de **1 à 3**, et un bonus de terrain, de **0 à 2**.
 
 ### Moral
 C'est l'équivalent de la vie des unités, sur une échelle de 0 à 100. Lorsque l'unité tombe à 0, elle disparaît.
 #### Actuellement
- - Dans le désert ou la banquise : -1pt par tour
+ - Sur un terrain sans production de nourriture (désert, banquise, montagne…) : -1pt par tour
  - 0 moral = destruction de l'unité
- - Les unités dans une ville voient leur moral remonté par la présence de la ville, même sans nourriture en stock (sauf si la ville est en famine)
+ - Les unités en garnison dans une ville amie récupèrent **1 pt de moral gratuitement** par tour. Hors d'une ville, elles récupèrent **1 pt de moral en consommant 1 unité de nourriture** (1 nourriture = 1 moral)
 > **Note** : La trêve nocturne et le bonus de première victoire ont été abandonnés.
 
 ## Zone de contrôle (ZoC)
@@ -109,12 +110,12 @@ Le combat utilise les scores d'attaque et de défense des unités, combinés aux
  - Moral de l'unité (multiplicateur)
  - Bonus de fortification (si combat depuis une ville ou un fort)
 
-Les combats génèrent des rapports détaillés envoyés aux deux joueurs. Les unités perdantes peuvent tenter de battre en retraite. Si une ville n'est pas défendue par d'unités militaires, elle peut être capturée directement.
+Les combats génèrent des rapports détaillés envoyés aux deux joueurs. Les unités perdantes peuvent tenter de battre en retraite. Une ville n'est capturée que lorsque **tous ses défenseurs ont été éliminés** : une ville sans défenseur militaire est conquise dès qu'une unité militaire ennemie s'y déplace.
 
 **Règle importante** : Les unités civiles ont un score d'attaque de **0**. Elles ne peuvent pas attaquer.
 
 ## Inventaire
-Les unités disposent d'un **inventaire** avec un nombre de slots qui va de **0 à 8+** selon le type. Lorsqu'elles meurent, elles laissent sur place un **loot** qui se dégrade avec le temps **(-1 item/tour)**.
+Les unités disposent d'un **inventaire** avec un nombre de slots qui va de **0 à 12** selon le type (le cabotin est la plus grande, avec 12 slots). Lorsqu'elles meurent, elles laissent sur place un **loot** qui se dégrade avec le temps : **-1 unité de volume par item, par tour**, l'item étant vendu au fur et à mesure au Marchand Magique. Le loot coulé en océan disparaît instantanément.
 
 Le loot d'une unité morte contient les ressources qui ont servi à la construire, avec une part d'aléatoire.
 
@@ -122,7 +123,7 @@ Le loot d'une unité morte contient les ressources qui ont servi à la construir
 Deux ordres permettent de transformer une unité : ils sont distincts et ne se substituent pas :
 
 - **MORPH** : transformation *bidirectionnelle* (A ↔ B), gratuite et rapide. Exemple : reaper ↔ camp_reaper, milice ↔ fort en bois. Peut se faire n'importe où sur le terrain. L'ID de l'unité est conservé.
-- **UPGRADE** : progression *one-way* (A → B, sans retour) vers une unité plus puissante. Se fait **en ville uniquement**, coûte des ressources et du temps, requiert les bâtiments appropriés (ex: `farmershouse` pour upgrade un gatherer). L'ID de l'unité est conservé.
+- **UPGRADE** : progression *one-way* (A → B, sans retour) vers une unité plus puissante. Se fait **en ville uniquement**, coûte du temps, requiert les bâtiments appropriés (ex: `cabane_recolte` pour recruter et upgrader un reaper). L'ID de l'unité est conservé.
 
 ## Campement
 Les unités récolteuses et militaires peuvent se transformer en **structures statiques** via l'ordre **MORPH** : le reaper devient un camp de récolte, la milice devient un fort en bois, etc.
