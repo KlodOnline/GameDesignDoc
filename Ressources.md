@@ -8,8 +8,8 @@ Un inventaire est constitué de slots dans lesquels peuvent être rangés des it
 
 ### Capacités :
 - **Villes** : 16 slots de base, extensible à 32 / 48 / 64 via des bâtiments d’entreposage.
-- **Unités** : 1 à 8+ slots selon le type d’unité.
-- **Loot** : 255.
+- **Unités** : 1 à 12 slots selon le type d’unité (le cabotin est la plus grande, avec 12 slots).
+- **Loot** : 256.
 
 ### Échange d’objets
 Une unité peut transférer des objets avec une autre unité, une ville ou un loot présent sur la même case.  
@@ -59,12 +59,12 @@ Les villes peuvent récolter autour d’elles selon un rayon dépendant de leur 
 Les travailleurs sont assignés à des cases de ressource.
 
 ### Camps de récolteurs
-L'unité universelle de récolte (**gatherer**) peut se transformer en camp fixe (**gcamp**) pour extraire en continu.
+L'unité universelle de récolte (**reaper**) peut se transformer en camp fixe (**camp_reaper**) pour extraire en continu.
 
-Ce camp possède un seul travailleur et exploite une seule case de la ressource sur laquelle il est posé, quelle qu'elle soit (nourriture, bois, minerais).
+Ce camp possède un travailleur par niveau (camp_reaper1/2/3/4 : 1, 2, 2, 3 travailleurs) et exploite une seule case de la ressource sur laquelle il est posé, quelle qu'elle soit (nourriture, bois, minerais).
 
 Filtrage :
-- Chaque ressource possède un type de travailleur associé (ex: harvester).
+- Chaque ressource possède un type de travailleur associé (**workerType**) : les ressources primaires utilisent toutes le type `reaper`.
 - L'exploitation est gérée automatiquement par le camp universel, qui accepte tous les types de ressources primaires.
 
 Priorité :

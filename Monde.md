@@ -2,7 +2,7 @@
 
 
 ## Types de Terrains
-- **Océan, plaines, forêts, montagnes, déserts, toundra, etc.** : Tous implémentés. Les types incluent : océan, côte, estran, rivière, plaine, forêt, montagne, marais, désert, savane, toundra, glace, et leurs variantes collines.
+- **Océan, plaines, forêts, montagnes, déserts, toundra, etc.** : Tous implémentés. Les types incluent : océan, côte, estran (foreshore), rivière, plaine, forêt, montagne, marais (swamp), désert, savane, jungle, steppe, toundra, banquise, brouillard (fog), et leurs variantes collines (plainHill, forestHill, jungleHill, savanaHill, steppeHill, toundraHill, desertHill, banquiseHill).
 - **Système Climatique** : Zones de température et d'humidité générées procéduralement.
 - **Rivières** : Générées automatiquement depuis les montagnes jusqu'à l'océan.
 - **Côtes et Îles** : Zones littorales générées avec garantie d'accès aux îles.
@@ -37,12 +37,27 @@ Les unités peuvent modifier le territoire via des ordres dédiés :
  - Défricher la jungle ou la forêt pour obtenir de la plaine
  - Drainer les marais pour obtenir de la plaine
  - Créer des **irrigations** sur les cases adjacentes à une rivière, un océan ou une irrigation existante (bonus de production alimentaire). **Interdit sur les cases de ville.**
- - Construire des **pistes** (2000 points) ou des **routes** pavées (4000 points) pour réduire le coût de déplacement
+ - Construire des **pistes** (3600 points) ou des **routes** pavées (14400 points) pour réduire le coût de déplacement, ainsi que des **ponts** (28800 points) et des **irrigations** (2880 points)
 
-Les **pistes** et les **irrigations** s'usent lorsqu'elles ne sont pas entretenues à un rythme d'**1/tour**.
+Les **pistes/routes** et les **irrigations** s'usent si elles ne sont pas entretenues (cf. détails en section [Usure des aménagements](#usure-des-aménagements)).
 
 ## Vie du territoire (WIP)
-Les calculs de zones chaude/tempérée/froide/humide sont en place. L'évolution naturelle du terrain (forêt qui repousse, désert qui s'étend) est partiellement implémentée : la structure existe mais nécessite des ajustements.
+Les calculs de zones chaude/tempérée/froide/humide sont en place. L'évolution naturelle du terrain est implémentée : passage `worldEvolution` exécuté chaque TIC (`NATURAL_DRIFT_PROBA = 0.025`, soit environ 1 événement tous les 4032 TIC = 2 semaines, par case éligible).
+
+### Drift naturel
+Une case a une chance de changer de type chaque TIC si elle est **éligible** :
+ - elle n'est ni océan, ni montagne, ni rivière, ni forêt, ni jungle ; pas une côte hors zone polaire
+ - elle n'a pas de **route active** (une piste ou route gèle le terrain)
+ - elle n'est pas **exploitée**, ni sur une **ville**, ni sur une unité **statique**
+ - elle n'est pas entourée de cases du même type qu'elle
+ - son climat et son humidité sont complets
+
+La probabilité de transition est `NATURAL_DRIFT_PROBA` pondérée par le nombre de voisins favorables (`chances / 6`). Les transitions possibles dépendent des familles de terrains (cf. `possibleNaturalTransitions` : plaine, savane, désert, forêt/jungle selon le climat, etc.).
+
+### Usure des aménagements
+ - **Pistes/routes** : usure de `ROAD_WEAR` (1) par TIC sur une case **vide** de toute unité ; gelée sur une case de ville (elle est entretenue par `processCityRoads`) ; remise à zéro si le terrain devient illégal.
+ - **Irrigations** : +1 par TIC si la case est **exploitée en nourriture**, -1 sinon. À 0, l'irrigation se termine et le terrain se transforme (20 % de chance en forêt/jungle selon le climat, marais, variante colline si le terrain est en colline ; le désert est exclu).
+ - Une case exploitée ou sur une ville ne dérive pas (gelée).
 
 ### Événements : Catastrophes naturelles
 Tempêtes qui frappent aléatoirement le monde. Effets sur 1 rayon autour de l'impact :
@@ -55,14 +70,13 @@ Tempêtes qui frappent aléatoirement le monde. Effets sur 1 rayon autour de l'i
 ### Génération spontanée de pistes
 Des pistes peuvent apparaître spontanément sur la carte au fil du temps.
 
-### Partout
+### Partout (obsolète, remplacé par le drift naturel)
+Les anciennes règles d'évolution "hors contrôle des joueurs" (ci-dessous) sont **remplacées** par le drift décrit plus haut (NATURAL_DRIFT_PROBA par TIC, sans fenêtre "une fois par jour").
+
+#### Anciennes règles (avant implémentation du drift)
  - une case plaine entourée de plaine ou de savane en zone chaude devient une savane
  - une case savane entourée de cases savane ou de désert sur 3 de rayon devient un désert
-
-### Dans les zones hors de contrôle de joueurs  
-Une fois par jour (donc tout les 288 tours)
- - une case entourée de 4 forêts ou de jungle  a une 1/6 chances de devenir elle même une forêt ou une jungle.
- - une case forêt ou jungle entourée de 4 plaines a  1/6 chances de devenir elle même une plaine
+ - une fois par jour (tous les 288 tours) : une case entourée de 4 forêts ou de jungle a 1/6 chances de devenir elle-même une forêt ou une jungle ; une case forêt ou jungle entourée de 4 plaines a 1/6 chances de devenir une plaine
 
 ## A REVOIR
 https://www.britannica.com/science/climate-meteorology/Upper-level-winds

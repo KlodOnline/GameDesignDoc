@@ -22,7 +22,7 @@ Au-delà du gameplay classique des 4X on trouvera comme innovations principales 
  - Une **_logistique_** à jouer dans le détail : aucun système magique permettant d'envoyer de l'argent ou des ressources à un autre joueur en dehors des unités de jeu.
  - Une gestion des villes où chaque ville peut se **_spécialiser_** avec un arbre de technologie.
  - Un terrain qui peut être **_modifié_** par les joueurs (routes, irrigations, canaux)
- - Un système de _**missions individualisées**_ permettant aux joueurs de jouer la diplomatie fine s'ils le souhaitent. _(non implémenté)_
+ - Un système de **_missions individualisées_** (22 quêtes : tutoriel, classement d'armée, récit JcE) permettant aux joueurs de jouer la diplomatie fine s'ils le souhaitent. _(implémenté)_
 
 ### Inspirations
 World of Warcraft, Risk, Mortal Online

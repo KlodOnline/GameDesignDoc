@@ -1,7 +1,7 @@
 # Commerce
 _______
 ## État actuel
-L'échange de ressources entre entités sur la **même case** est implémenté (unités ↔ unités, unités ↔ villes, unités ↔ loot). Le système de marché avec PNJ marchand (MagicTrader) est **implémenté** (achat à `/10`, vente à `x10`). Le commerce entre joueurs via les marchés **est partiellement implémenté** via les slots PJ des bâtiments de marché.
+L'échange de ressources entre entités sur la **même case** est implémenté (unités ↔ unités, unités ↔ villes, unités ↔ loot). Le système de marché avec PNJ marchand (MagicTrader) est **implémenté** (achat à `/10`, vente à `x10`). Le commerce entre joueurs via les marchés est **implémenté** via l'ordre `TradeOrder` : il requiert une unité civile capable de commercer adjacent à la ville, le droit diplomatique **TRADE** si le joueur ne possède pas la ville, et utilise les slots PJ des bâtiments de marché (paiement en pièces via la purse CC/SC/GC ou en troc/barter).
 
 ## Échange local
 Une unité peut transférer des objets avec une autre unité, une ville ou un loot présent sur la même case.  
@@ -11,10 +11,10 @@ L'échange vérifie uniquement :
 
 **Note** : Si un échange est tenté avec un joueur non-allié/non-amical, le jeu doit afficher clairement que l'action est impossible.
 
-## Principe (à implémenter)
+## Principe
  - Le commerce ne doit pas casser le côté **logistique** de Klod Online. Il faut transporter des ressources !
  - La monnaie doit être très utile au commerce et devenir un outil de référence sans être excessivement rigide.
- - Les joueurs doivent être plus que **neutres** pour cela, un **accord commercial** doit être signé.
+ - Les joueurs doivent être plus que **neutres** pour commercer : un **accord commercial** doit être signé. Concrètement, la relation diplomatique doit accorder le droit **TRADE** (ou le joueur doit posséder la ville) ; le commerce entre joueurs est implémenté via `TradeOrder` (marchés, slots PJ, purse et troc).
 
 ## Bâtiments
  - Marché (Marketplace) :

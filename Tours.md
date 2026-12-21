@@ -17,38 +17,44 @@ Le principe des tours de jeu est un classique des anciens MMORTS web, le **_TIC_
 **Pour faciliter tout le système de jeu, il faut trouver moyen de rendre toute action dans l'interface comme un "ordre" soumis au TIC.**. Même les actions "évidentes" comme renommer une ville ou décharger quelque chose de l'inventaire.
 
 ## Ordre d'action
-### Tour des villes
+Le pipeline de résolution d'un TIC suit l'ordre du `turn_manager` (`playTurn`) :
 
-Les villes des joueurs jouent avant les villes des IA. Les villes jouent dans cet ordre :
- - Elles produisent des ressources (exploitation du terrain par les travailleurs)
- - Elles fabriquent des objets (artisanat)
- - Elles avancent leurs constructions (bâtiments en cours)
- - Elles recrutent des unités (file de recrutement)
- - Elles consomment de la nourriture (entretien de la population)
- - Elles croissent si ressources et nourriture sont disponibles
- - Elles vérifient leur niveau et étendent leur territoire
- - Contre-espionnage : détection passive des espions infiltrés
+ 0. **Verrouillage** : le serveur verrouille les connexions et stabilise l'état (les sauvegardes web en cours attendent la fin du tour)
+ 1. **Nettoyage et chargement** : les collections (joueurs, terrains, sources, villes, unités, loots, ordres, inventaires, diplomatie) sont purgées puis rechargées depuis la base
+ 2. **Diplomatie** (`diplomacyTurn`) : création des relations manquantes, application des propositions arrivées à terme
+ 3. **Usure des sources** (`sourceWear`) : une source exploitée perd 1 volume, une source vierge ne s'use pas
+ 4. **Tour des villes** (`cityTurn`) :
+    - exploitation du terrain par les travailleurs (production)
+    - fabrication d'objets (artisanat)
+    - avancement des constructions (bâtiments en cours)
+    - recrutement (file de recrutement)
+    - consommation de nourriture (entretien de la population, famine)
+    - croissance si ressources et nourriture disponibles
+    - vérification du niveau et extension du territoire
+    - contre-espionnage : détection passive des espions infiltrés
+ 5. **Tour des unités** (`unitTurn`) :
+    - moral : les unités sur un terrain sans production de nourriture (désert, banquise…) perdent 1 pt (/100) ; 0 = destruction
+    - les unités en garnison dans une ville amie récupèrent 1 pt de moral gratuitement
+    - autres unités : 1 nourriture consommée = 1 pt de moral récupéré
+ 6. **Décrément des ordres** (`turnOrderDecrease`) : les délais des ordres en cours diminuent
+ 7. **Exécution des ordres** (`turnOrderExecute`) : les unités bougent, combattent, attaquent, ramassent, construisent. Les ordres bloqués (case occupée) sont repoussés en fin de pile et **réessayés** tant que la situation progresse. Si deux unités s'attaquent mutuellement, un seul combat a lieu : l'unité ayant le score "Moral (1 à 100) + 1D50" a l'initiative
+ 8. **Report** (`turnOrderPostponeFallback`) : les ordres encore bloqués sont reportés au tour suivant
+ 9. **Vérifications de sécurité** (`unitSafetyChecks`) : les unités en position invalide (territoire ennemi sans passage, espion infiltré hors ville étrangère…) sont corrigées ou annulées
+ 10. **Joueurs** (`playerTurn`) : gestion des joueurs inactifs (abandon/défaite)
+ 11. **Quêtes** (`questCheck`) : vérification des objectifs de quêtes
+ 12. **Barbares** (`npcTurn`) : les IA jouent leur tour (déplacement, attaque, conversion, recrutement)
+ 13. **Dégradation des loots** (`lootWear`) : -1 volume/tour par item donné au Marchand Magique ; le loot coulé en océan disparaît
+ 14. **Commerce** (`tradeTurn`) : échanges entre joueurs et marchés (Marchand Magique)
+ 15. **Sources** : nettoyage des sources devenues illégales, puis génération de nouvelles sources sur la map
+ 16. **Évolution du monde** (`worldEvolution`) : les terrains changent (drift naturel, usure des routes/irrigations, reconquête des territoires)
+ 17. **Purge des messages** : suppression des anciens logs et messages
+ 18. **Dévotion et rangs** : évaluation de la dévotion (fenêtres périodiques), mise à jour des rangs des voies et classements
+ 19. **Sauvegarde** (`saveAll`) : tout l'état du monde est persisté
+ 20. **Rang** : envoi des ultimatums diplomatiques arrivés à terme, écriture des snapshots de classement
+ 21. **Déverrouillage** : le serveur est déverrouillé, les nouveaux ordres sont acceptés pour le tour suivant
+ 22. **Finalisation** : publication des slots de départ libres, purge des vieux snapshots de classement
 
-### Tour des unités
-Les unités qui ont survécu au coût d'entretien sont ensuite traitées :
- - Les unités dans des zones difficiles (désert, banquise) perdent 1 point de moral (/100)
- - 0 point de moral = destruction
-
-> **Note** : La pénalité pour unités loin de leur ville d'attache a été abandonnée pour le moment, mais peut revenir ultérieurement.
- - Les unités qui doivent échanger des stocks le font
- - Les unités qui doivent ramasser des choses ou en construire le font (production des camps d'ouvrier)
- - Les unités qui doivent se déplacer le font. En cas de case occupée, l'ordre est repoussé en fin de pile de résolution
- - Les unités qui doivent se déplacer et ont été bloquées le font de nouveau et si elles sont en présence d'un ennemi, attaquent
- - Les unités qui doivent attaquer attaquent. Si deux unités s'attaquent mutuellement, un seul combat a lieu, et l'unité ayant le score "Moral(1à100) + 1D50" a l'initiative
- - Une unité qui disparaît laisse choir son loot
-
-### Tour de l'environnement
- - Les territoires déconnectés sont abandonnés
- - Les joueurs inactifs sont vérifiés (abandon/défaite)
- - Les barbares jouent leur tour (déplacement, attaque, conversion)
- - Les loots qui traînent se dégradent
- - Les sources de ressources sont générées sur la map
- - L'évolution du monde est calculée (terrain qui change)
+> **Note** : La pénalité pour unités loin de leur ville d'attache a été abandonnée pour le moment. La trêve nocturne (le concept n'est pas mis en œuvre car les joueurs viennent "de trop de fuseaux horaires *) n'est pas implémentée.
 
 ## Echelle de temps/distance
 Après plusieurs calculs et recherches voici la base de l'échelle :

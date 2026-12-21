@@ -18,7 +18,7 @@ Sont considérées comme **en conflit** les relations **Hostiles** ou **En Guerr
  - une unité terrestre ne peut pas empêcher un navire de quitter une plage ou d'y entrer
 
 ## Exception à la ZoC
-- Les villes ne sont pas concernées par les ZoC exercées depuis l'extérieur. Une unité peut entrer ou sortir d'une ville même si une autre unité ennemie est adjacente.
+- Une case contenant une **ville amie** (au joueur qui se déplace) neutralise les ZoC ennemies : une unité peut entrer ou sortir de sa propre ville même si une unité ennemie ennemie est adjacente.
 
 ## Conséquences de la ZoC 
  - On ne peut pas circuler d'une case sous ZoC à une autre case sous ZoC ennemie
@@ -26,4 +26,4 @@ Sont considérées comme **en conflit** les relations **Hostiles** ou **En Guerr
  - Les ZoC sont appliquées par hostilité et non pas par unité. Si vous êtes sous la ZoC d'une unité (a) d'un joueur (A) et que vous voulez aller sur une case sous la ZoC d'une unité (b) d'un joueur (B), cela est interdit.
 
 ## ZoC de siège
-Les unités statiques (forts, camps militaires) exercent une ZoC spéciale qui bloque l'exploitation des ressources ennemies dans leur zone d'influence pendant les périodes de guerre.
+Les unités statiques (forts, camps militaires, mouvements 0) exercent une ZoC spéciale en relation **WAR ou HOSTILE** : elle bloque l'exploitation des ressources des cases adjacentes appartenant à l'ennemi (`siege_zoc`, renvoyé par `groundBlockerReason`).

@@ -17,7 +17,7 @@ Fonctionnement des ZoC, règles de mouvement et de combat.
 ### 🏰 [Conquête de territoires](Conquete%20de%20Territoires.md)
 Règles de territoire, capture de villes, perte de territoires.
 ### 💰 [Commerce](Commerce.md)
-Échange local, monnaie, marchés (partiellement implémenté).
+Échange local, monnaie, marchés et commerce entre joueurs (implémenté).
 
 # Les catégories à rédiger
 ______
@@ -27,9 +27,9 @@ ______
 - **Système de Chat** - Communication entre joueurs
 - **Panneaux et Popups** - Fenêtres d'information dynamiques
 
-### 🎯 Missions Divines (Non implémenté)
-- Système de divinités et missions aléatoires
-- Points d'honneur et scoreboard
+### 🎯 Missions Divines
+- Système de divinités (choix de Kael/Erya/Toran via la quête `deity_chosen`) et de dévotion (évaluation périodique, classements) : implémenté
+- Points d'honneur et scoreboard : à venir
 
 ### 🏛️ Gestion du Royaume
 - **Messages** - Système de courrier entre joueurs
