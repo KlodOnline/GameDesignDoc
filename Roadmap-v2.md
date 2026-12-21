@@ -26,7 +26,7 @@
 
 - [x] Génération aléatoire du monde
 - [x] Fog of war (brouillard de guerre)
-- [x] Algorithme anti-morosité (`noisy_spiral`, `LessBoring`)
+- [x] Algorithme anti-morosité (générateur de carte moins monotone)
 - [x] Système de reshape du terrain
 - [x] Système de perte de territoire
 - [x] Irrigation interdite sur cases de ville
@@ -98,7 +98,7 @@
 - [x] Limite d'unités
 - [x] Embarquement dans les bateaux
 - [x] Migration d'unité
-- [x] Ordre `move morph`
+- [x] Ordre de transformation des unités (morph)
 - [x] Filtres par type d'unité/ordre/inventaire
 - [x] Barre de moral
 - [x] Unités civiles à 0 en attaque
@@ -106,7 +106,7 @@
 - [x] Option cabotage
 - [x] Barbares (IA mobs)
 - [ ] Ordre "greffe" (groupement d'unités) (non implémenté)
-- [x] Gestion des unités comme élément de population (implémenté : `extra_population += unitTroops`)
+- [x] Gestion des unités comme élément de population (les unités coûtent de la population et la comptent)
 - [ ] Rattachement d'unité à une autre ville (non implémenté)
 - [ ] Baby-sitting de compte (1.0++)
 

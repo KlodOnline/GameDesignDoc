@@ -65,7 +65,7 @@ Aucun identifiant joueur n'intervient dans l'ordre, contrairement au classement 
 
 ## 4. Des positions aux paliers, puis aux points
 
-Les paliers sont **cumulatifs**. Pour un pool de `N` champions, le seuil d'un palier est `max(1, ceil(N * pourcentage / 100))`, plafonné à `N` :
+Les paliers sont **cumulatifs**. Pour un pool de **N** champions, le seuil d'un palier est le plus grand de 1 et d'**N × pourcentage** arrondi au supérieur, plafonné à **N** :
 
 |Palier|Seuil|Titre Kael|
 |---|---|---|
@@ -93,7 +93,7 @@ Conséquence assumée de l'ex aequo : un groupe à égalité qui franchit un seu
 
 - Valeur affichée = points de dévotion, cumulés et jamais remis à zéro en jeu.
 - Le calculateur standard lit uniquement ce champ ; il ignore le bundle grounds/cities/units préchargé.
-- **Tous** les joueurs rankables apparaissent, y compris ceux à 0 point (affiché `0.0`).
+- **Tous** les joueurs rankables apparaissent, y compris ceux à 0 point (affiché 0.0).
 - Les égalités sont départagées par la clé du joueur dans le classement général, ce qui inverse la règle du classement par déité.
 - Pipeline classique : une ligne de snapshot par tour, dernière valeur via la requête de classement, historique via la requête d'historique.
 - Table inchangée : Rang, Joueur, Points. Aucune colonne ni suffixe de déité.
