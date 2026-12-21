@@ -185,7 +185,7 @@ NIVEAU I - LES FONDATIONS
 
 - [PvE] Première pierre : Avoir 1 ville rang 2 et augmenter le prestige d'une ville pendant la semaine.
     
-- [PvE] Artisans et labeur : Avoir 2 lignes d'artisanat actives (has_crafters), produire dans au moins 3 chaînes différentes ou faire travailler des artisans sur plusieurs productions.
+- [PvE] Artisans et labeur : Avoir 2 lignes d'artisanat actives, produire dans au moins 3 chaînes différentes ou faire travailler des artisans sur plusieurs productions.
     
 - [PvE] Routes et greniers : Relier 5 cases par route, construire des infrastructures dans la semaine ou augmenter les stocks d'une ville.
     
@@ -324,7 +324,7 @@ NIVEAU III - L'INFLUENT
     
 - [PvP] Toile d'alliances et courtisan : Avoir 3 droits diplomatiques simultanés ou des droits actifs avec un joueur top 3 dans n'importe quelle voie, ou entretenir des accords/augmenter son influence diplomatique auprès de plusieurs joueurs.
     
-- [PvP] Influence et riche et aimé : Être top 1 Influence (visible_territory), ou cumuler top 3 richesse + 2 TRADE actifs / échanges avec des joueurs de force équivalente ou supérieure.
+- [PvP] Influence et riche et aimé : Être top 1 Influence, ou cumuler top 3 richesse + 2 TRADE actifs / échanges avec des joueurs de force équivalente ou supérieure.
     
 - [PvP] Médiateur et espionnage : Maintenir la paix entre 2 joueurs en guerre entre eux ou établir des liens entre groupes différents, et espionner plusieurs villes de joueurs différents.
     

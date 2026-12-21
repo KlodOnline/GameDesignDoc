@@ -5,14 +5,14 @@ Le système de quêtes d'introduction est **implémenté** : c'est la chaîne de
 
 ## Concept
 Les quêtes pour débutants servent à familiariser les nouveaux joueurs avec les mécaniques de base de Klod Online :
-- Déplacement et utilisation des unités de départ (settler + scout)
+- Déplacement et utilisation des unités de départ (colon + éclaireur)
 - Fondation de la première ville via l'ordre fonder une ville
 - Gestion de la ville (population, workers, production de ressources)
 - Construction de bâtiments et arbre de points (points requis)
 - Craft dans les ateliers (atelier primitif)
 - Recrutement et déploiement d'unités (récolteur, milice)
 - Collecte de ressources automatisée via les camps de récolteurs
-- Exploration de la carte avec l'éclaireur (scout)
+- Exploration de la carte avec l'éclaireur
 - Premiers combats contre les barbares
 - Choix de la divinité tutélaire
 
@@ -22,74 +22,74 @@ Ces quêtes sont obligatoires et guident le joueur à travers les premières ét
 Les quêtes pour débutants suivent la chaîne de quêtes de **bienvenue**. Ce n'est pas une ligne stricte de 26 étapes : c'est un arbre de déblocages (chaque quête s'ouvre quand la précédente est réclamée). Le parcours pédagogique complet s'appuie sur les mécaniques réelles du jeu accessibles dès le début.
 
 ### Mécaniques de départ (vérifiées en jeu)
-- Le joueur commence avec **1 settler (3000 food en inventaire)** + **1 éclaireur à cheval** (vision 2)
-- Ordres settler : déplacement, échange, **fonder une ville**, embarquer, dissoudre : **ne peut PAS collecter de ressources**
+- Le joueur commence avec **1 colon (3000 nourriture en inventaire)** + **1 éclaireur à cheval** (vision 2)
+- Ordres du colon : déplacement, échange, **fonder une ville**, embarquer, dissoudre : **ne peut PAS collecter de ressources**
 - Ordres éclaireur à cheval : déplacement, échange, embarquer, dissoudre : **ne peut PAS collecter de ressources** (pas de transformation)
-- L'éclaireur à cheval a vision 2 et vitesse 1 ; le scout classique (recruté au bâtiment des éclaireurs) a vision 2, vitesse 2 et peut se transformer en tour de guet (vision 3, défense 1, statique)
-- Aucune ville au démarrage : le settler doit utiliser l'ordre fonder une ville
-- Fondation de la première ville : consomme le settler, transfère son inventaire (3000 food) à la ville
+- L'éclaireur à cheval a vision 2 et vitesse 1 ; l'éclaireur classique (recruté au bâtiment des éclaireurs) a vision 2, vitesse 2 et peut se transformer en tour de guet (vision 3, défense 1, statique)
+- Aucune ville au démarrage : le colon doit utiliser l'ordre fonder une ville
+- Fondation de la première ville : consomme le colon, transfère son inventaire (3000 nourriture) à la ville
 - Après fondation : ville pop 1000, 2 workers auto-affectés à la nourriture
-- Garantie terrain : ≥3 cases food≥2, ≥1 case bois>0, ≥1 case pierre>0
+- Garantie terrain : ≥3 cases nourriture≥2, ≥1 case bois>0, ≥1 case pierre>0
 - Pour obtenir bois/pierre : réaffecter manuellement les workers de la ville (nourriture → bois → pierre)
-- La ville n'a aucune ressource en inventaire au démarrage (hormis food transférée du settler)
+- La ville n'a aucune ressource en inventaire au démarrage (hormis nourriture transférée du colon)
 
 ### Liste des quêtes de la chaîne de bienvenue (implémentée)
 
 #### Fondation et exploration
 
-- **first_city** (id 0) : Fondation de la première ville
+- **first_city** : Fondation de la première ville
   - Objectif : avoir **1 ville**
   - Récompense : +200 bois, +200 pierre, +500 troupes
   - Débloque : resource_production, explore_around_1
 
-- **resource_production** (id 14) : Produire du bois et de la pierre
+- **resource_production** : Produire du bois et de la pierre
   - Objectif : produire **bois** et **pierre** simultanément
   - Récompense : +500 troupes, +200 bois, +200 pierre
   - Débloque : primitive_workshop
 
-- **explore_around_1** (id 4) : Première exploration (! long !)
+- **explore_around_1** : Première exploration (! long !)
   - Objectif : révéler **42 cases**, débloquée 2 tours après first_city
   - Récompense : +3000 nourriture, +500 troupes
 
 #### Atelier et craft
 
-- **primitive_workshop** (id 1) : Construire l'atelier primitif
+- **primitive_workshop** : Construire l'atelier primitif
   - Objectif : des workers construisent un **atelier primitif**
   - Récompense : +500 troupes, 3 **Time Catalysts** (objets divins)
   - Débloque : use_time_catalyst
 
-- **use_time_catalyst** (id 15) : Utiliser un Time Catalyst
+- **use_time_catalyst** : Utiliser un Time Catalyst
   - Objectif : avoir un **atelier primitif**
   - Récompense : +500 troupes, +200 pierre, +200 bois
   - Débloque : craft_tools_weapons
 
-- **craft_tools_weapons** (id 16) : Forger outils et armes primitifs
+- **craft_tools_weapons** : Forger outils et armes primitifs
   - Objectif : produire **outils primitifs** et **armes primitives**
   - Récompense : +500 armes primitives, +500 outils primitifs, +500 troupes
   - Débloque : build_harvest_hut, build_guard_post
 
 #### Bâtiments militaires et civils
 
-- **build_harvest_hut** (id 2) : Construire une cabane de récolteurs
+- **build_harvest_hut** : Construire une cabane de récolteurs
   - Objectif : avoir une **cabane de récolteurs**
   - Récompense : +200 bois, +200 pierre, +500 troupes
   - Débloque : first_unit_reaper
 
-- **first_unit_reaper** (id 12) : Recruter votre premier récolteur
+- **first_unit_reaper** : Recruter votre premier récolteur
   - Objectif : avoir **1 récolteur palier 1**
   - Récompense : +100 ardoise
   - Débloque : first_reaper_camp
 
-- **first_reaper_camp** (id 17) : Déployer votre camp de récolte
+- **first_reaper_camp** : Déployer votre camp de récolte
   - Objectif : avoir **1 camp de récolte palier 1** en production
   - Récompense : +500 troupes
 
-- **build_guard_post** (id 3) : Construire un poste de garde
+- **build_guard_post** : Construire un poste de garde
   - Objectif : avoir un **poste de garde**
   - Récompense : +200 bois, +200 pierre, +500 troupes
   - Débloque : first_unit_militia
 
-- **first_unit_militia** (id 13) : Recruter votre première milice
+- **first_unit_militia** : Recruter votre première milice
   - Objectif : avoir **1 milice**
   - Récompense : +100 bois dur
 

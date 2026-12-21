@@ -29,36 +29,36 @@ Certains ordres permettent d'**aménager le terrain** (Cf. [Monde](Monde.md))
 Il existe 4 catégories fonctionnelles d'unités, chacune avec sa propre logique de progression :
 
 ### Guerrières (militaire)
-Unités de combat, défense et siège. Elles progressent via l'ordre **UPGRADE** en ville, qui les fait monter en tier d'équipement.
+Unités de combat, défense et siège. Elles progressent via l'ordre **Amélioration** en ville, qui les fait monter en tier d'équipement.
 
  Chaîne principale (Infanterie) :
 milice ──▶ brfighter ──▶ irfighter ──▶ legion
 
-Branches latérales (progression via UPGRADE) :
+Branches latérales (progression via Amélioration) :
 - **Archers** : archer ──▶ crossbowman
 - **Cavalerie** : brfightercavalry ──▶ irfightercavalry ──▶ heavycavalry
 - **Navale** : coastguard ──▶ mediumgalley ──▶ quadrireme
 - **Engins de siège** : balista ──▶ catapult
 
-Unités sans progression (recrutement direct) : phalanx, warelephant, catapult, espions, généraux, missidominici. Les forts sont uniquement des cibles de MORPH.
+Unités sans progression (recrutement direct) : phalanx, warelephant, catapult, espions, généraux, missidominici. Les forts sont uniquement des cibles de Transformation.
 
 ### Récolteuses (économie)
 Les unités **reaper** récoltent **toutes** les ressources disponibles sur le terrain (nourriture, bois, minerais…). Il n'y a pas de spécialisation par type de ressource.
 
-Le reaper progresse via **UPGRADE** en 4 paliers, chaque palier ajoutant des travailleurs au camp.
+Le reaper progresse via **Amélioration** en 4 paliers, chaque palier ajoutant des travailleurs au camp.
 
 reaper1 (1 worker) ──▶ reaper2 (2 workers) ──▶ reaper3 (2 workers) ──▶ reaper4 (3 workers)
 
-Le reaper peut se transformer en **camp** fixe via l'ordre **MORPH** (ex: camp de récolte 1), ce qui conquiert le territoire adjacent.
+Le reaper peut se transformer en **camp** fixe via l'ordre **Transformation** (ex: camp de récolte 1), ce qui conquiert le territoire adjacent.
 
 ### Transporteuses (économie)
-Unités dédiées au transport de ressources. Progressent via **UPGRADE** : plus grosse capacité d'inventaire et meilleure vitesse.
+Unités dédiées au transport de ressources. Progressent via **Amélioration** : plus grosse capacité d'inventaire et meilleure vitesse.
 
-- **Terrestre** : cariole (inv:4, vit:3) ──▶ horsedrawncariole (inv:6, vit:3) ──▶ horsedrawnwagon (inv:8, vit:3)
-- **Maritime** : chaland (inv:4, vit:2) ──▶ barge (inv:8, vit:3) ──▶ cabotin (inv:12, vit:4)
+- **Terrestre** : cariole (inventaire:4, vitesse:3) ──▶ horsedrawncariole (inventaire:6, vitesse:3) ──▶ horsedrawnwagon (inventaire:8, vitesse:3)
+- **Maritime** : chaland (inventaire:4, vitesse:2) ──▶ barge (inventaire:8, vitesse:3) ──▶ cabotin (inventaire:12, vitesse:4)
 
 ### Modificatrices de terrain (craft)
-Unités qui aménagent le territoire. Progressent via **UPGRADE** : chaque tier débloque de nouveaux ordres terrain.
+Unités qui aménagent le territoire. Progressent via **Amélioration** : chaque tier débloque de nouveaux ordres terrain.
 
 laborer ──▶ drainer ──▶ masons ──▶ engineers
 (pistes)   (+irriguer,   (+routes)  (+ponts)
@@ -113,14 +113,14 @@ Les unités disposent d'un **inventaire** avec un nombre de slots qui va de **0 
 
 Le loot d'une unité morte contient les ressources qui ont servi à la construire, avec une part d'aléatoire.
 
-## MORPH vs UPGRADE
+## Transformation vs Amélioration
 Deux ordres permettent de transformer une unité : ils sont distincts et ne se substituent pas :
 
-- **MORPH** : transformation *bidirectionnelle* (A ↔ B), gratuite et rapide. Exemple : reaper ↔ camp_reaper, milice ↔ fort en bois. Peut se faire n'importe où sur le terrain. L'ID de l'unité est conservé.
-- **UPGRADE** : progression *one-way* (A → B, sans retour) vers une unité plus puissante. Se fait **en ville uniquement**, coûte du temps, requiert les bâtiments appropriés (ex: la cabane de récolteurs pour recruter et upgrader un reaper). L'ID de l'unité est conservé.
+- **Transformation** : transformation *bidirectionnelle* (A ↔ B), gratuite et rapide. Exemple : reaper ↔ camp de récolte, milice ↔ fort en bois. Peut se faire n'importe où sur le terrain. L'identité de l'unité est conservée.
+- **Amélioration** : progression *unidirectionnelle* (A → B, sans retour) vers une unité plus puissante. Se fait **en ville uniquement**, coûte du temps, requiert les bâtiments appropriés (ex: la cabane de récolteurs pour recruter et améliorer un reaper). L'identité de l'unité est conservée.
 
 ## Campement
-Les unités récolteuses et militaires peuvent se transformer en **structures statiques** via l'ordre **MORPH** : le reaper devient un camp de récolte, la milice devient un fort en bois, etc.
+Les unités récolteuses et militaires peuvent se transformer en **structures statiques** via l'ordre **Transformation** : le reaper devient un camp de récolte, la milice devient un fort en bois, etc.
 
 Ce faisant (sauf pour les tours d'observation), l'unité **conquiert le territoire** immédiatement adjacent.
 
@@ -130,7 +130,7 @@ Le système d'espionnage permet d'infiltrer une ville ennemie pour obtenir des i
 #### Espion
 L'unité **espion** est une unité spéciale qui se déplace secrètement sur la carte. Elle est invisible aux autres joueurs et peut se déplacer librement dans les territoires ennemis.
 
-L'infiltration se fait via l'ordre **MORPH** lorsque l'espion est physiquement présent dans une ville ennemie. Il devient alors un **espion infiltré**.
+L'infiltration se fait via l'ordre **Transformation** lorsque l'espion est physiquement présent dans une ville ennemie. Il devient alors un **espion infiltré**.
 
 #### Contre-mesures
  - Le propriétaire de la ville ne peut pas voir l'espion infiltré directement
@@ -140,7 +140,7 @@ L'infiltration se fait via l'ordre **MORPH** lorsque l'espion est physiquement p
    (civils, militaires et espions du propriétaire présents sur la case de la ville ; les villes PNJ et sans joueur n'ont pas de détection)
  - Si détecté, l'espion infiltré est détruit (événement de détection pour la ville, notification pour le joueur espion)
  - Avant le tirage de détection, le champ de vue de la ville hôte est révélé en permanence au propriétaire de chaque espion infiltré : l'espion livre donc son dernier rapport même s'il est détruit ce tour
- - L'espion peut se dés-infiltrer à tout moment avec l'ordre **MORPH** (retour à l'état espion normal)
+ - L'espion peut se dés-infiltrer à tout moment avec l'ordre **Transformation** (retour à l'état espion normal)
  - Si la ville est capturée ou détruite, l'espion infiltré redevient un espion normal
  - Les espions invisibles ne comptent pas dans le calcul de "case occupée" (crowded) pour les joueurs qui ne les possèdent pas
 
