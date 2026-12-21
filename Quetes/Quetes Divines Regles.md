@@ -31,9 +31,9 @@ Ce fichier décrit uniquement les règles transversales du système divin. Il ne
 
 | Catégorie | Rôle | Document source |
 |-----------|------|-----------------|
-| `initiation` | Début de partie obligatoire et progressif | [Quêtes Initiation](Quetes%20Initiation.md) |
-| `divine` | Objectifs liés aux dieux après l'initiation | Ce document, puis fichiers dédiés à créer |
-| `cyclic` | Objectifs récurrents mensuels, trimestriels ou mondiaux | **Non implémenté** (aucun document ni catégorie `cyclic` en jeu) |
+| Initiation | Début de partie obligatoire et progressif | [Quêtes Initiation](Quetes%20Initiation.md) |
+| Divine | Objectifs liés aux dieux après l'initiation | Ce document, puis fichiers dédiés à créer |
+| Cyclique | Objectifs récurrents mensuels, trimestriels ou mondiaux | **Non implémenté** (aucun document ni catégorie cyclique en jeu) |
 
 ## Réputation
 
@@ -97,18 +97,18 @@ Les récompenses de quêtes (y compris les points de dévotion bonus) et les gé
 
 Certains objectifs doivent être suivis de manière cumulative.
 
-> **Non implémenté.** Aucun de ces compteurs n'existe. Le jeu conserve des états à un instant donné, les victoires de combat par échelons, et les cases révélées, mais pas de totaux cumulés (`kills_total`, `crafted_total`, `resources_traded`, etc.).
+> **Non implémenté.** Aucun de ces compteurs n'existe. Le jeu conserve des états à un instant donné, les victoires de combat par échelons, et les cases révélées, mais pas de totaux cumulés (kill total, production cumulée, ressources échangées, etc.).
 
 | Compteur (proposé) | Usage prévu |
 |----------|-------|
-| `kills_total` | Quêtes de combat |
-| `crafted_total` | Quêtes d'artisanat |
-| `explored_total` | Quêtes d'exploration |
-| `buildings_built` | Quêtes de développement |
-| `cities_founded` | Quêtes d'expansion |
-| `cities_captured` | Quêtes de conquête |
-| `resources_traded` | Quêtes économiques |
-| `territory_max` | Quêtes de domination territoriale |
+| Kill total | Quêtes de combat |
+| Production cumulée | Quêtes d'artisanat |
+| Exploration cumulée | Quêtes d'exploration |
+| Bâtiments construits | Quêtes de développement |
+| Villes fondées | Quêtes d'expansion |
+| Villes capturées | Quêtes de conquête |
+| Ressources échangées | Quêtes économiques |
+| Territoire maximum | Quêtes de domination territoriale |
 
 ## Questions ouvertes ou réponses
 

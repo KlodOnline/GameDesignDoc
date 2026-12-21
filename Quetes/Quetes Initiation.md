@@ -105,7 +105,7 @@ La chaîne narrative de la chute des célestes prend le relais (débloquée 2 to
 Le choix de la divinité est la dernière étape de cette chaîne narrative : il déclenche la dévotion (évaluation périodique, classement par déité et classement général de dévotion). Les quêtes cycliques et les quêtes divines générées dynamiquement par gameplay ne sont pas encore implémentées (voir Roadmaps).
 
 ## Intégration avec le système de dévotion
-- Le choix de la divinité (`deity_chosen`) se fait dans la chaîne narrative fallen_celestial (quête `talk_to_aerin`)
+- Le choix de la divinité se fait dans la chaîne narrative de la chute des célestes (quête talk_to_aerin)
 - La dévotion évalue périodiquement (toutes les 288 tours en production) les métriques de chaque déité (Kael : unités de combat et territoire ; Erya : prestige et développement ; Toran : richesse et territoire visible)
 - Les quêtes cycliques et les récompenses de faveur divine ne sont pas encore implémentées
 

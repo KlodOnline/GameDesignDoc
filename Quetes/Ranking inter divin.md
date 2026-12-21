@@ -50,7 +50,7 @@ Pour chaque déité, indépendamment :
 3. On classe chaque objectif **par ordre décroissant** avec un classement competition : des valeurs égales partagent le même rang, et le groupe suivant saute d'autant de positions que la taille du groupe de égalité.
 4. On additionne les deux rangs : **le combiné le plus bas gagne**.
 5. On trie par combiné croissant, puis par métrique de domaine décroissante.
-6. On assigne des **positions partagées** sur le couple `(combiné, domaine)` : à égalité, les joueurs sont **ex aequo** et prennent la même position.
+6. On assigne des **positions partagées** sur le couple combiné + domaine : à égalité, les joueurs sont **ex aequo** et prennent la même position.
 7. On déduit les paliers de la position partagée.
 
 Aucun identifiant joueur n'intervient dans l'ordre, contrairement au classement général.
