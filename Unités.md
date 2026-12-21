@@ -140,17 +140,15 @@ L'infiltration se fait via l'ordre **MORPH** lorsque l'espion est physiquement p
 
 #### Contre-mesures
  - Le propriétaire de la ville ne peut pas voir l'espion infiltré directement
- - Chaque tour, la ville a une chance de détecter l'espion basée sur sa population, la présence militaire et le nombre d'espions infiltrés
- - Si détecté, l'espion infiltré est détruit
+ - Chaque tour, la ville a une chance de détecter **chacun** des espions infiltrés présents sur sa case (pas de limite d'un espion par ville : tous les espions infiltrés ennemis sont traités en liste)
+ - Le taux de détection (probabilité par espion, par tour) vaut :
+   `0.01 + (civils × 0.01) + (militaires × 0.05) + (espions propres × 0.1) + max(0, (50000 - population) / 10000) × 0.01`
+   (civils, militaires et espions du propriétaire présents sur la case de la ville ; les villes PNJ et sans joueur n'ont pas de détection)
+ - Si détecté, l'espion infiltré est détruit (événement **__SPY_DETECTED__** pour la ville, notification **__SPY_CAUGHT__** pour le joueur espion)
+ - Avant le tirage de détection, le champ de vue de la ville hôte est révélé en permanence au propriétaire de chaque espion infiltré : l'espion livre donc son dernier rapport même s'il est détruit ce tour
  - L'espion peut se dés-infiltrer à tout moment avec l'ordre **MORPH** (retour à l'état espion normal)
  - Si la ville est capturée ou détruite, l'espion infiltré redevient un espion normal
- - **Limite** : un seul espion infiltré par ville
  - Les espions invisibles ne comptent pas dans le calcul de "case occupée" (crowded) pour les joueurs qui ne les possèdent pas
- - **Détection en mouvement** : un espion qui se déplace sur une case contenant des unités adverses risque d'être détecté
- - **Rumeurs d'intrusion** : la ville notifie son propriétaire d'une suspicion d'intrusion
-   - Les alliés ne déclenchent pas de rumeurs
-   - La rumeur précise si l'intrus est militaire ou civil
-   - Les unités invisibles (espions non infiltrés) ne génèrent aucune rumeur
 
 ### À faire
  - **Missions d'espionnage** (sabotage, assassinat, vol de ressources)
